@@ -1,11 +1,15 @@
 # Torn Page Tales: how one day's story is made
 
-YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. Every day at least two German story Shorts for YouTube and TikTok. The owner wants variety, so a day is one of these:
+YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. Every day at least two German story Shorts for YouTube and TikTok.
 
-- **A**: one story in two parts, Part 1 and Part 2 (paper-cut style), or
-- **B**: two different standalone stories, no "Teil 1" anywhere. At least one of them in the 3D toy-town style (section 6), the other in paper-cut style or also 3D.
+**Since 25 Dec 2026 every new video is in the 3D style (section 6).** First real numbers on TikTok (24 Dec, 19:50): the German 3D story had 34 likes after 3.5 hours, the English paper-cut story had 3 likes after 7.5 hours. The TikTok profile also promises "Spannende 3D-Storys, Action, Drama & Überraschungen". The paper-cut style is only a fallback when Chromium does not work. A day is one of these:
 
-Look at HISTORY.md and do not do the same kind more than two days in a row. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
+- **A**: one 3D story in two parts, "Teil 1" and "Teil 2", or
+- **B**: two different standalone 3D stories.
+
+What the stories should feel like: action and drama from the first second. Somebody is already in trouble (a train without a driver, a lift that does not stop, a town where a siren goes off), the danger grows every 5 to 8 seconds, then a surprise. Quiet, sad stories at most every third video. Moving camera, moving figures, vehicles, weather, light changes: something visible happens in every shot.
+
+Look at HISTORY.md and alternate A and B. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
 ## 1. Set up (fresh workspace, about 5 minutes)
 
