@@ -27,6 +27,14 @@ Everything it builds goes to /home/claude/build. Read `HISTORY.md` first: never 
 
 Titles: at most 100 characters including hashtags. Hook, one emoji, "Part 1" or "Part 2" (only for two-part stories), then 3 or 4 hashtags that fit the story, ending in #shorts. Descriptions: about 10 words, for two-part stories ending in "Part 1 of 2." or "Part 2 of 2.".
 
+What decides whether a Short spreads (checked 24 Dec 2026 against YouTube Help and statements by YouTube's Shorts lead): people watch instead of swiping away, and they watch to the end. Tags, country, posting time and number of uploads do not matter for recommendations. Therefore:
+
+- Frame 1 already shows the strange thing, moving, with the first words on screen. No logo, no slow start.
+- Cut every sentence that does not raise a question or answer one. The end card stays under 2.6 seconds.
+- Since 1 Oct 2026 YouTube shows original videos more and copied ones less. In July 2026 it also excluded stories from payment that follow one emotional formula or feel interchangeable. So change genre, structure, setting, voices and ending from day to day, and do not make every story a sad twist.
+- Never delete a video and upload it again: that counts as spam.
+- Once a week look at average_view_percentage and views per video (Windsor `get_data`, connector youtube) and note in HISTORY.md what held people best.
+
 ## 3. Story folder
 
 Copy the shape of `stories/the-911-call` to `stories/<slug>/`:
