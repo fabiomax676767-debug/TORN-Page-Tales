@@ -2,20 +2,25 @@
 
 YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. Every day at least two German story Shorts for YouTube and TikTok.
 
-**Since 25 Dec 2026 every new video is in the 3D style (section 6).** First real numbers on TikTok (24 Dec, 19:50): the German 3D story had 34 likes after 3.5 hours, the English paper-cut story had 3 likes after 7.5 hours. The TikTok profile also promises "Spannende 3D-Storys, Action, Drama & Überraschungen". The paper-cut style is only a fallback when Chromium does not work. A day is one of these:
+**Since 25 Dec 2026 every new video is in the 3D style (section 6) and of one kind: a colourful toy town with one hard rule.** Numbers from TikTok on 24 Dec: "In dieser Stadt bezahlst du mit Erinnerungen" had 34 likes after 3.5 hours and 60 after 5.5 hours. The paper-cut story "Der Notruf" had 3 likes after 6.5 hours; the owner dislikes it and does not want this style or this kind of horror story any more. His order: "Mach lieber solche."
 
-- **A**: one 3D story in two parts, "Teil 1" and "Teil 2", or
-- **B**: two different standalone 3D stories.
+What made it work, and what every new story needs:
 
-What the stories should feel like: action and drama from the first second. Somebody is already in trouble (a train without a driver, a lift that does not stop, a town where a siren goes off), the danger grows every 5 to 8 seconds, then a surprise. Quiet, sad stories at most every third video. Moving camera, moving figures, vehicles, weather, light changes: something visible happens in every shot.
+- The first sentence is the rule: "In meiner Stadt ...". Strange, understood at once, and seen in the picture at the same second.
+- Two or three quick, funny or shocking examples of the rule, then the cruel side of it.
+- One family. Somebody loves somebody and breaks or pays the rule for that person. Real danger or a hard choice in the middle (water, fire, illness, a gate that closes).
+- A turn nobody expects, and a last line that gives the first sentence a new meaning. The end may be sad, proud, warm or creepy, not always the same.
+- Every story has its own rule, place, colours, danger and ending. Never the same plot with another word in it: YouTube does not pay for interchangeable stories, and viewers notice.
 
-Look at HISTORY.md and alternate A and B. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
+A day is one of these: **A** two different standalone stories (the normal case) or **B** one bigger story in two parts, at most every third day, with a cut at the most exciting moment.
+
+Look at HISTORY.md first. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
 ## 1. Set up (fresh workspace, about 5 minutes)
 
     cd studio && ./setup.sh
 
-Everything it builds goes to /home/claude/build. Read `HISTORY.md` first: never repeat a premise, twist, title pattern or main setting from the last 20 stories.
+Everything it builds goes to /home/claude/build. Read `HISTORY.md` first: never repeat a premise, twist or main setting from the last 20 stories. Titles may keep the series pattern "In dieser Stadt ...", it is what viewers recognise.
 
 ## 2. Write the story
 
@@ -29,7 +34,7 @@ Everything it builds goes to /home/claude/build. Read `HISTORY.md` first: never 
 - Not allowed: gore, sexual content, suicide or self-harm, abuse shown on screen, hate, brand names, copyrighted characters, medical or political claims. A child may be in danger only by implication and never harmed on screen.
 - YouTube does not pay for mass-produced, templated videos. So every story needs its own idea, its own pictures and its own sound cues.
 
-Titles in German: at most 100 characters including hashtags. Hook, one emoji, "Teil 1" or "Teil 2" (only for two-part stories), then 3 or 4 hashtags that fit the story (#gruselgeschichte #horror #story #geschichte #animation ...), ending in #shorts. Descriptions: about 10 German words, for two-part stories ending in "Teil 1 von 2." or "Teil 2 von 2.".
+Titles in German: at most 100 characters including hashtags. Hook, one emoji, "Teil 1" or "Teil 2" (only for two-part stories), then 3 or 4 hashtags, ending in #shorts: `#storytime #kurzgeschichte #animation #shorts`, with one swapped for a tag about the story when it fits (#traurig, #spannend). Title and tags together stay under 98 characters. Descriptions: about 10 German words, for two-part stories ending in "Teil 1 von 2." or "Teil 2 von 2.".
 
 What decides whether a Short spreads (checked 24 Dec 2026 against YouTube Help and statements by YouTube's Shorts lead): people watch instead of swiping away, and they watch to the end. Tags, country, posting time and number of uploads do not matter for recommendations. Therefore:
 
@@ -72,13 +77,13 @@ audio.py needs the timeline that render.py writes, so draw a contact sheet first
    Link: https://raw.githubusercontent.com/fabiomax676767-debug/TORN-Page-Tales/video-YYYY-MM-DD/<file>.mp4
 3. YouTube: upload only after 9:00 Berlin time, when the daily quotas reset. The Zapier workflow "Torn Page Tales - Upload Story" was throttled at every attempt on 24 Dec 2026, so do not use it. This works:
    - first check that the videos are not on the channel already.
-   - first video of the day with Buffer: `upload_asset` with the raw link, `create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled, between 15:00 and 18:00 Berlin time. Buffer takes one YouTube video a day.
+   - first video of the day with Buffer: `upload_asset` with the raw link, `create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled, between 15:00 and 18:00 Berlin time. Buffer takes one YouTube video a day. If that day is taken already, use the next free day.
    - second video with Windsor: `youtube_upload_video`, account 255128, category 24, privacy private, made_for_kids false, publish_at three to five hours after the first. Also one a day.
    - for the Windsor video set defaultLanguage and defaultAudioLanguage to de with a PUT on /videos (part=snippet, send title, description, tags and categoryId again).
    Never upload the same video twice and never work around a limit in any other way.
    Never mark a video as made for kids: the stories are for teenagers and adults, and the owner does not want it.
 4. Verify on YouTube (Zapier, YouTube GET request on /videos with part=status,processingDetails) that the Windsor video is processed and scheduled, and in Buffer that the other one is scheduled.
-5. TikTok: every video also goes to the owner's TikTok account through Buffer. `upload_asset` with the raw GitHub link, then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, for two-part stories "Teil 1" or "Teil 2", at most 5 German hashtags, no #shorts. First video 13:00 to 16:00 Berlin time, second 18:00 to 21:00, other minutes than YouTube. Buffer's free plan holds 10 scheduled posts per channel.
+5. TikTok: every video also goes to the owner's TikTok account through Buffer. `upload_asset` with the raw GitHub link, then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, for two-part stories "Teil 1" or "Teil 2", exactly 5 hashtags (TikTok allows no more), no #shorts: `#storytimedeutsch #kurzgeschichte #animation #fürdich` plus one for the mood (#emotional, #traurig, #spannend, #drama). Do not use #geschichte: looked up on 24 Dec 2026, that tag is full of history videos (dictators, Middle Ages), while #storytimedeutsch and #kurzgeschichte show German animated stories like ours. First video 13:00 to 16:00 Berlin time, second 18:00 to 21:00, other minutes than YouTube. Buffer's free plan holds 10 scheduled posts per channel.
    Also look at yesterday's posts (`list_posts` without a status filter: with several statuses it returned nothing although posts were scheduled) and report anything that did not go out.
 6. Tell the owner in German in 3 to 5 lines: story, times, links, anything that went wrong. Never say something is online that was not checked.
 
@@ -86,11 +91,12 @@ If something cannot be finished well, publish nothing that day and say so. A bad
 
 ## 6. 3D toy-town style
 
-Example: `stories/bezahlt-mit-erinnerungen`. The owner likes stories of the kind "In meiner Stadt ...": a small bright toy town with one strange rule, told by somebody it hurt. Every story needs a rule of its own. Never copy a story, line or character from a video that somebody sent or that you saw, and never build figures that look like Roblox, Lego, Minecraft or any other brand: use our own round peg people from `world3d/kit.js`.
+Examples: `stories/jede-luege-eine-farbe` (the best one to copy the structure from: many people, storm, water, crowd) and `stories/bezahlt-mit-erinnerungen`. The owner likes stories of the kind "In meiner Stadt ...": a small bright toy town with one strange rule, told by somebody it hurt. Every story needs a rule of its own. Never copy a story, line or character from a video that somebody sent or that you saw, and never build figures that look like Roblox, Lego, Minecraft or any other brand: use our own round peg people from `world3d/kit.js`.
 
 - `world.js` in the story folder draws everything: `export function draw(t, T)`. `T.tag`, `T.cut`, `T.words`, `T.env` (voice loudness, for mouths) and `T.end` come from the voice files. `direct.py` can be copied unchanged.
-- `kit.js` gives you `Person` (skin, hair, clothes; `.act(t, mood, {talk, tears, look, turn})` with moods calm, happy, smile, sad, worry, sick, angry, shock; `.arms`, `.walk`, `.sit`, `.at`), `jar`, `icons`, `house`, `tree`, `flakes`, `sign`, `sky`, `sun`, `hemi`, `lamp`, `halo`, `box`, `cyl`, `sph`, `cap`, and `shot(t, a, b, from, to)` for the camera ([x, y, z, look x, y, z, angle]). Add new props to kit.js.
+- `kit.js` gives you `Person` (skin, hair, clothes; `.act(t, mood, {talk, tears, look, turn})` with moods calm, happy, smile, sad, worry, sick, angry, shock; `.arms`, `.walk`, `.sit`, `.at`), `jar`, `icons`, `house`, `tree`, `flakes`, `sign`, `sky`, `sun`, `hemi`, `lamp`, `halo`, `box`, `cyl`, `sph`, `cap`, and `shot(t, a, b, from, to)` for the camera ([x, y, z, look x, y, z, angle]). Also: `orbit(t, a, b, [x, y, z, distance, turn, height], [...])` as an easier camera (visible width is about .34 x distance), `person.dye()` + `.grey({ hair: 0..1 })` to fade colours, `burst` (balls of colour), `water`, `downpour`, `rainbow`, `bunting`, hair style `tails`. Add new props to kit.js.
 - Build at least three new places per story. Reusing kit.js is fine, reusing a whole scene is not.
-- Rules learned: faces are flat on the front, so turn people half to the camera in dialogue. Keep props away from faces. People in bed: hide the legs. Heads fill at most half the width. The caption covers y 1290 to 1400.
+- Rules learned: faces are flat on the front, so turn people half to the camera in dialogue. Keep props away from faces. People in bed: hide the legs. Heads fill at most half the width. Look at the faces of everybody who speaks: a beard must not cover the mouth. Nobody may stand between the camera and the speaker. The caption covers y 1290 to 1400.
+- A shouted line can come out as a question. Check that the pitch falls at the end, otherwise use another voice (sid 1 with pitch 1.08 works for a shouting boy).
 - Music: `sound.py` of the example has a music box, pads and small chimes. Change melody, chords and mood for each story.
-- Draw a contact sheet with about 30 times and look at every shot before the full render: a 3D frame takes about half a second, a video about 25 minutes. Then `./render_long.sh stories/<slug> 1` in the background, and `finish.sh` as usual.
+- Draw a contact sheet with about 30 times and look at every shot before the full render: a 3D frame takes about half a second, a video 15 to 25 minutes. Then `./render_long.sh stories/<slug> 1` in the background, and `finish.sh` as usual.

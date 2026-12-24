@@ -1,0 +1,35 @@
+META=dict(slug="jede-luege-eine-farbe", name="Jede Lüge eine Farbe", lang="de", single=True, teaser="",
+ titles=["In dieser Stadt kostet jede Lüge eine Farbe 😨 #storytime #kurzgeschichte #animation #shorts"],
+ descriptions=["Mein Papa hat nie gelogen. Bis zu der Nacht, in der das Wasser kam."],
+ tags=["story","geschichte","traurige geschichte","kurzgeschichte","animation deutsch","3d animation"])
+ROLES={"N":dict(engine="super3",sid=5,speed=1.12,pace=16.8),
+ "P":dict(engine="super3",sid=8,speed=.98,pace=13.5,caption=("FFC845","0E1A2B")),
+ "L":dict(engine="super3",sid=3,speed=.95,pace=13,pitch=1.16,caption=("FF8FB8","0E1A2B")),
+ "K":dict(engine="super3",sid=1,speed=1.0,pace=13.5,pitch=1.08,caption=("7FD3FF","0E1A2B")),
+ "B":dict(engine="super3",sid=9,speed=.98,pace=13,caption=("6B3FA0","F4EAD6"))}
+EMPHASIS=["jeder lüge","eine farbe","große lüge","komplett grau","für immer","kein einziges mal","damm gebrochen","aufs dach","schuhe wurden grau","seine jacke","ich schon","zwei plätzen","letzte farbe","er hat gelebt","so laut gelogen","nie gelogen","die ganze straße","keinen einzigen","noch nie so schön"]
+P1=[
+("N","In meiner Stadt verlierst du bei jeder Lüge eine Farbe.",.3,"hook"),
+("N","Kleine Lüge? Deine Schuhe werden grau. Große Lüge? Deine Haare.",.3,"rules"),
+("N","Und wer komplett grau ist, muss gehen. Raus durch das Tor. Für immer.",.4,"gate"),
+("N","Mein Papa war der bunteste Mann der ganzen Stadt. Er hatte noch nie gelogen. Kein einziges Mal.",.4,"papa"),
+("N","Bis zu der Nacht, in der der Damm gebrochen ist.",.45,"dam"),
+("N","Das Wasser kam so schnell, dass wir nur noch aufs Dach konnten. Papa, meine kleine Schwester und ich.",.35,"roof"),
+("L","Papa, kommt jemand?",.3,"q1"),
+("P","Ja. Die sind gleich da.",.25,"a1"),
+("N","Und seine Schuhe wurden grau.",.45,"n1"),
+("L","Hast du Angst?",.35,"q2"),
+("P","Nein. Kein bisschen.",.25,"a2"),
+("N","Seine Jacke. Grau. Meine Schwester hat es nicht gesehen. Ich schon.",.45,"n2"),
+("N","Dann kam ein Boot. Mit nur zwei Plätzen.",.35,"boat"),
+("P","Fahrt ihr vor. Ich komme gleich nach.",.4,"a3"),
+("N","Und da ist die letzte Farbe aus seinem Gesicht verschwunden.",.9,"n3"),
+("N","Am Morgen haben sie ihn gefunden. Oben auf dem Schornstein. Er hat gelebt. Aber er war komplett grau.",.4,"morning"),
+("B","Grau ist grau. Er muss gehen.",.4,"law"),
+("N","Da hab ich mich vor ihn gestellt und so laut gelogen, wie ich konnte.",.2,"step"),
+("K","Mein Papa hat nie gelogen!",.35,"shout"),
+("N","Meine Haare wurden grau. Dann hat der Bäcker gesagt, dass es stimmt. Grau. Dann die Lehrerin. Dann die ganze Straße.",.4,"wave"),
+("N","Und der Bürgermeister hat alle angeguckt und das Tor zugemacht.",.25,"mayor"),
+("B","Ich sehe hier keinen einzigen Grauen.",.7,"lie"),
+("N","Heute ist unsere ganze Stadt grau. Und sie war noch nie so schön.",1.6,"end")]
+P2=[]
