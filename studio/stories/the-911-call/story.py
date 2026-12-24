@@ -1,0 +1,38 @@
+META=dict(slug="the-911-call", name="The 911 Call", teaser="What was under the bed?",
+ titles=["A little girl called 911 from MY house 😨 Part 1 #scarystories #horrorstories #storytime #shorts","Police found him under my bed 😨 Part 2 #scarystories #horrorstories #storytime #shorts"],
+ descriptions=["She gave me my own address. I live alone. Part 1 of 2.","The police found him. But who made that call? Part 2 of 2."],
+ tags=["scary stories","horror story","911 call","storytime","mystery"])
+ROLES={"N":dict(engine="pocket"),"G":dict(engine="kokoro",voice="af_nicole",speed=.80,pitch=1.20,fx="phone",caption=("FFC845","0E1A2B")),"O":dict(engine="super",sid=6,fx="radio",caption=("2F62B5","EFE7D6"))}
+EMPHASIS=['own house','my bed','my address','live alone','nobody','flashlights','the bed','not come','come home','man living','under my bed','to him','nothing','1998','a prank','hung up','ever saw','first time','same number','hanging up','whispering','patrol car','no kid','just dropped','disconnected','silence','worst part','spare key','thank you']
+# (role, line, pause after it in seconds, tag). {spoken|shown} when the caption differs from what is said.
+P1=[("N","I'm a {nine one one|911} operator, and last night, a little girl called me from my own house.",.35,"hook"),
+("N","It was {three twelve|3:12} in the morning. The line clicks open, and she's whispering.",.35,"desk"),
+("G","There's a man under my bed.",.45,"call"),
+("N","So I stay calm. I ask her, sweetie, where do you live?",.35,"desk2"),
+("G","{Fourteen|14} Maple Street.",.45,"addr"),
+("N","And my stomach just dropped. Because that's my address. And I live alone.",.45,"house"),
+("N","I figured somebody was messing with me. So I asked her what her room looks like.",.3,"desk3"),
+("G","Yellow wallpaper. And the window doesn't close.",.4,"room98"),
+("N","I painted over that yellow wallpaper six months ago. Nobody knows about that. Nobody.",.4,"paint"),
+("N","So I sent a patrol car to my own house. Eight minutes later, the officer's on the radio.",.3,"police"),
+("O","Door's locked. House is empty. There's no kid here.",.4,"flash"),
+("N","But the call is still open. And she's still whispering.",.35,"call2"),
+("G","He can see their flashlights.",.55,"eyes"),
+("N","I grabbed the radio, and I said, check under the bed.",.45,"desk4"),
+("N","And then, nothing. Five seconds. Ten seconds.",1.0,"dark"),
+("O","Sir. Do not come home.",.9,"stay")]
+P2=[("N","The police found a man living under my bed. And that's not even the worst part.",.35,"found"),
+("N","He'd been there for four months. He had a blanket, my spare key, and a list of my shifts.",.35,"items"),
+("N","If that little girl hadn't called, I would have gone home that morning. To him.",.5,"house"),
+("N","So I wanted to find her. I just wanted to say thank you.",.35,"desk"),
+("N","I pulled the recording. And you can hear me. Every single question I asked.",.3,"tape"),
+("N","But when she answers? There's nothing. It's just me, talking to silence.",.55,"tape2"),
+("N","So I ran the number. It was disconnected, in {nineteen ninety eight|1998}.",.45,"file"),
+("N","Back then, a girl named Lily lived in my house. She was seven.",.35,"lily"),
+("N","One night, she called {nine one one|911}. She said there was a man under her bed.",.35,"lily2"),
+("N","The operator thought it was a prank. And he hung up.",.55,"prank"),
+("N","Nobody ever saw Lily again.",.7,"empty"),
+("N","And the man they dragged out of my bedroom? He told them it wasn't his first time in that room.",.8,"split"),
+("N","Last night, {three twelve|3:12}, my line lights up. Same number.",.4,"line"),
+("N","I couldn't even breathe. I just picked up.",.7,"desk2"),
+("G","Thank you for not hanging up.",1.3,"thanks")]

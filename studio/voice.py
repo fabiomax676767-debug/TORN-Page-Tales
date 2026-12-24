@@ -1,0 +1,72 @@
+"""python3 voice.py <story-folder> [1|2]   Speaks every line, checks it with speech recognition, saves word timings."""
+import re, json, sys, difflib, librosa
+from vox import *; from kokoro_onnx import Kokoro
+import importlib.util
+STORY=os.path.abspath(sys.argv[1]); BUILD=os.environ.get("STUDIO_BUILD","/home/claude/build"); OUT=BUILD+"/"+os.path.basename(STORY)+"/"; os.makedirs(OUT,exist_ok=True); HERE=os.path.dirname(os.path.abspath(__file__))
+_s=importlib.util.spec_from_file_location("story",STORY+"/story.py"); story=importlib.util.module_from_spec(_s); _s.loader.exec_module(story); P1,P2,ROLES=story.P1,story.P2,story.ROLES
+from scipy.signal import butter,sosfilt
+SR=48000; asr=asr_(); K=Kokoro(BUILD+"/models/kokoro-v1.0.onnx",BUILD+"/models/voices-v1.0.bin"); SU=super_(); PO=pocket_()
+ref,rs=sf.read(HERE+"/narrator_ref.wav",dtype="float32")
+say=lambda s:re.sub(r"\{([^|]*)\|[^}]*\}",r"\1",s)
+def groups(s):  # [(display word, [spoken words])]
+    out=[]
+    for m in re.finditer(r"\{([^|]*)\|([^}]*)\}([.,?!]*)|(\S+)",s):
+        out.append((m[2]+m[3],m[1].split()) if m[2] else (m[4],[m[4]]))
+    return out
+N_=lambda w:re.sub(r"[^a-z0-9]","",w.lower())
+NUM={"911":["nine","one","one"],"9":["nine"],"1":["one"],"312":["three","twelve"],"14":["fourteen"],"1998":["nineteen","ninety","eight"],"98":["ninety","eight"],"19":["nineteen"],"3":["three"],"12":["twelve"],"okay":["ok"]}
+def heard(x,sr):
+    y=librosa.resample(np.concatenate([np.zeros(int(.3*sr),np.float32),x,np.zeros(int(.4*sr),np.float32)]),orig_sr=sr,target_sr=16000); r=hear(asr,y,16000); W=[]
+    for tk,ts in zip(r.tokens,r.timestamps):
+        if tk.startswith((" ","▁")) or not W: W.append([tk.strip(" ▁"),ts-.3,ts-.3])
+        else: W[-1][0]+=tk; W[-1][2]=ts-.3
+    o=[]
+    for w,a,b in W:
+        for q in re.split(r"[-\s]",w):
+            q=N_(q); 
+            for z in NUM.get(q,[q] if q else []): o.append((z,a,b))
+    return o,r.text
+def score(txt,x,sr):
+    h,t=heard(x,sr); a=[N_(w) for w in say(txt).replace("-"," ").split()]; b=[w for w,_,_ in h]; return difflib.SequenceMatcher(None,a,b).ratio(),h,t
+def bnd(x,sr,th=.012):
+    i=np.where(np.abs(x)>th*np.abs(x).max()*2)[0]; return x[max(0,i[0]-int(.02*sr)):i[-1]+int(.09*sr)]
+def live(x,sr):
+    y=librosa.resample(x,orig_sr=sr,target_sr=16000); f,_,_=librosa.pyin(y,fmin=70,fmax=380,sr=16000); f=f[~np.isnan(f)]; return float((12*np.log2(f/np.median(f))).std()) if len(f)>9 else 0
+def narr(txt,seeds):
+    best=None; n=len(say(txt).split())
+    for sd in seeds:
+        x,sr=say_pocket(PO,say(txt),ref,rs,temp=.75,seed=sd,steps=8); x=bnd(x,sr); s,h,t=score(txt,x,sr); rate=n/(len(x)/sr); q=s*10+min(live(x,sr),4)*.45-abs(rate-3.2)*.7
+        if best is None or q>best[0]: best=(q,x,sr,s,t,rate)
+        if s>=.999 and q>11.0: break
+    return best[1:]
+def kokoro(txt,R):
+    x,sr=K.create(say(txt),voice=R["voice"],speed=R.get("speed",1.0),lang="en-us"); x=np.asarray(x,np.float32).ravel(); p=R.get("pitch",1.0)
+    if p!=1: x=librosa.resample(x,orig_sr=int(sr*p),target_sr=sr)
+    x=bnd(x,sr); s,h,t=score(txt,x,sr); return x,sr,s,t,0
+def supert(txt,R):
+    b=None
+    for sp in(R.get("speed",1.0),R.get("speed",1.0)*1.08):
+        x,sr=say_super(SU,say(txt),R["sid"],sp,16); x=bnd(x,sr); s,h,t=score(txt,x,sr)
+        if b is None or s>b[2]: b=(x,sr,s,t,0)
+    return b
+def speak(txt,R): return narr(txt,range(1,9)) if R["engine"]=="pocket" else kokoro(txt,R) if R["engine"]=="kokoro" else supert(txt,R)
+def words(txt,x,sr):
+    g=groups(txt); h,_=heard(x,sr); A=[N_(w) for _,ws in g for w in ws]; own=[i for i,(_,ws) in enumerate(g) for w in ws]; B=[w for w,_,_ in h]; T=[None]*len(A); D=len(x)/sr
+    for m in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks():
+        for k in range(m.size): T[m.a+k]=h[m.b+k][1]
+    if T[0] is None: T[0]=0.0
+    T[0]=min(T[0],.08); kn=[i for i,v in enumerate(T) if v is not None]; T=list(np.interp(range(len(A)+1),kn+[len(A)],[T[i] for i in kn]+[D-.05])); st=[]
+    for i in range(len(g)): st.append(T[own.index(i)])
+    st.append(D-.05); return [(g[i][0],max(0,st[i]-.03),max(st[i]+.05,st[i+1]-.03)) for i in range(len(g))]
+for name,P in(("1",P1),("2",P2)):
+    if len(sys.argv)>2 and sys.argv[2]!=name: continue
+    t=.10; tr={k:[] for k in ROLES}; meta=[]
+    for who,txt,p,tag in P:
+        x,sr,s,h,rate=speak(txt,ROLES[who]); w=words(txt,x,sr); y=librosa.resample(x,orig_sr=sr,target_sr=SR); y=y/np.sqrt((y**2).mean()+1e-9)*.11; d=len(y)/SR
+        tr[who].append((t,y)); meta.append(dict(who=who,text=txt,start=round(t,3),end=round(t+d,3),tag=tag,words=[(a,round(t+b,3),round(t+c,3)) for a,b,c in w])); print(f"{t:6.2f}-{t+d:6.2f} {who} {'OK ' if s>=.93 else 'BAD'} {s:.2f} {h}",flush=True); t+=d+p
+    n=int((t+4)*SR)
+    for k in tr:
+        o=np.zeros(n,np.float32)
+        for a,y in tr[k]: i=int(a*SR); o[i:i+len(y)]+=y
+        sf.write(OUT+f"v{name}_{k}.wav",o,SR,subtype="FLOAT")
+    json.dump(dict(dur=t,lines=meta),open(OUT+f"v{name}.json","w"),indent=1); print("PART",name,"speech ends at",round(t,2),"s",flush=True)
