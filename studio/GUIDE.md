@@ -1,6 +1,8 @@
 # Torn Page Tales: how one day's story is made
 
-YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. Every day at least two German story Shorts for YouTube and TikTok.
+YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. 
+
+**The programme (owner's order of 24 Dec 2026): every day three videos, at 13:00, 17:00 and 20:00 Berlin time, the same video at the same minute on TikTok and on YouTube.** Not at other times and not spread out. Videos are made one day ahead, so a run that is late or fails does not leave a gap.
 
 **Since 25 Dec 2026 every new video is in the 3D style (section 6) and of one kind: a colourful toy town with one hard rule.** Numbers from TikTok on 24 Dec: "In dieser Stadt bezahlst du mit Erinnerungen" had 34 likes after 3.5 hours and 60 after 5.5 hours. The paper-cut story "Der Notruf" had 3 likes after 6.5 hours; the owner dislikes it and does not want this style or this kind of horror story any more. His order: "Mach lieber solche."
 
@@ -12,7 +14,9 @@ What made it work, and what every new story needs:
 - A turn nobody expects, and a last line that gives the first sentence a new meaning. The end may be sad, proud, warm or creepy, not always the same.
 - Every story has its own rule, place, colours, danger and ending. Never the same plot with another word in it: YouTube does not pay for interchangeable stories, and viewers notice.
 
-A day is one of these: **A** two different standalone stories (the normal case) or **B** one bigger story in two parts, at most every third day, with a cut at the most exciting moment.
+A day is three different standalone stories. Mix the moods: one with action and danger, one that touches the heart, one that is funny, eerie or surprising. A story in two parts is possible (17:00 and 20:00) but at most once a week.
+
+Own ideas that are still free (cross out what was used, add new ones): a house disappears every evening at eight and nobody remembers who lived there; every sound costs money, so the poor are silent, and a mother has saved up for one song; you shrink a little whenever you are afraid; everybody has a battery on the back and can give charge to others; everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you; every wish on a birthday candle comes true and takes something from the neighbour.
 
 Look at HISTORY.md first. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
@@ -73,17 +77,17 @@ audio.py needs the timeline that render.py writes, so draw a contact sheet first
 ## 5. Publish
 
 1. Code and story folder go to branch `main`, with a new line in `HISTORY.md`.
-2. The two mp4 files go to a branch of their own named `video-YYYY-MM-DD`, made with `git checkout --orphan`, holding only these two files. Never force-push, never put mp4 files on `main` (it would grow by 90 MB a day).
+2. The mp4 files go to a branch of their own named after the day they are published, `video-YYYY-MM-DD`, made with `git checkout --orphan`, holding only these files. Never force-push, never put mp4 files on `main` (it would grow by 160 MB a day).
    Link: https://raw.githubusercontent.com/fabiomax676767-debug/TORN-Page-Tales/video-YYYY-MM-DD/<file>.mp4
-3. YouTube: upload only after 9:00 Berlin time, when the daily quotas reset. The Zapier workflow "Torn Page Tales - Upload Story" was throttled at every attempt on 24 Dec 2026, so do not use it. This works:
-   - first check that the videos are not on the channel already.
-   - first video of the day with Buffer: `upload_asset` with the raw link, `create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled, between 15:00 and 18:00 Berlin time. Buffer takes one YouTube video a day. If that day is taken already, use the next free day.
-   - second video with Windsor: `youtube_upload_video`, account 255128, category 24, privacy private, made_for_kids false, publish_at three to five hours after the first. Also one a day.
-   - for the Windsor video set defaultLanguage and defaultAudioLanguage to de with a PUT on /videos (part=snippet, send title, description, tags and categoryId again).
-   Never upload the same video twice and never work around a limit in any other way.
+3. The three slots of a day and how each one gets onto YouTube. Buffer free allows one YouTube Short a day, Windsor free one upload a day (count resets at 9:00 Berlin). Zapier's YouTube upload was throttled at all five attempts on 24 Dec 2026, do not use it.
+   - **13:00**: Buffer, scheduled the day before: `upload_asset` with the raw link, `create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled, dueAt 13:00.
+   - **17:00**: Windsor, uploaded on the morning of the same day: `youtube_upload_video`, account 255128, category 24, privacy private, made_for_kids false, publish_at today 17:00. Then set defaultLanguage and defaultAudioLanguage to de with a PUT on /videos (part=snippet, send title, description, tags and categoryId again).
+   - **20:00**: a third free way does not exist yet. Try Buffer once (it allows three a day as soon as the owner has a paid plan); if it answers "Limit reached" and the Metricool connector is available, use that (free: 20 posts a month). Otherwise the 20:00 video goes to TikTok only and is noted in HISTORY.md under "Not on YouTube yet".
+   - Whenever a YouTube way is free, first bring up what is listed there.
+   First check that a video is not on the channel already. Never upload the same video twice and never work around a limit in any other way.
    Never mark a video as made for kids: the stories are for teenagers and adults, and the owner does not want it.
-4. Verify on YouTube (Zapier, YouTube GET request on /videos with part=status,processingDetails) that the Windsor video is processed and scheduled, and in Buffer that the other one is scheduled.
-5. TikTok: every video also goes to the owner's TikTok account through Buffer. `upload_asset` with the raw GitHub link, then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, for two-part stories "Teil 1" or "Teil 2", exactly 5 hashtags (TikTok allows no more), no #shorts: `#storytimedeutsch #kurzgeschichte #animation #fürdich` plus one for the mood (#emotional, #traurig, #spannend, #drama). Do not use #geschichte: looked up on 24 Dec 2026, that tag is full of history videos (dictators, Middle Ages), while #storytimedeutsch and #kurzgeschichte show German animated stories like ours. First video 13:00 to 16:00 Berlin time, second 18:00 to 21:00, other minutes than YouTube. Buffer's free plan holds 10 scheduled posts per channel.
+4. Verify on YouTube (Zapier, YouTube GET request on /videos with part=status,processingDetails) that the Windsor video is processed and scheduled, and in Buffer that the others are scheduled.
+5. TikTok: all three videos through Buffer, dueAt exactly 13:00, 17:00 and 20:00. `upload_asset` with the raw GitHub link (the same asset serves TikTok and YouTube), then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, exactly 5 hashtags (TikTok allows no more), no #shorts: `#storytimedeutsch #kurzgeschichte #animation #fürdich` plus one for the mood (#emotional, #traurig, #spannend, #drama). Do not use #geschichte: looked up on 24 Dec 2026, that tag is full of history videos (dictators, Middle Ages), while #storytimedeutsch and #kurzgeschichte show German animated stories like ours. Buffer's free plan holds 10 scheduled posts per channel.
    Also look at yesterday's posts (`list_posts` without a status filter: with several statuses it returned nothing although posts were scheduled) and report anything that did not go out.
 6. Tell the owner in German in 3 to 5 lines: story, times, links, anything that went wrong. Never say something is online that was not checked.
 
@@ -91,12 +95,15 @@ If something cannot be finished well, publish nothing that day and say so. A bad
 
 ## 6. 3D toy-town style
 
-Examples: `stories/jede-luege-eine-farbe` (the best one to copy the structure from: many people, storm, water, crowd) and `stories/bezahlt-mit-erinnerungen`. The owner likes stories of the kind "In meiner Stadt ...": a small bright toy town with one strange rule, told by somebody it hurt. Every story needs a rule of its own. Never copy a story, line or character from a video that somebody sent or that you saw, and never build figures that look like Roblox, Lego, Minecraft or any other brand: use our own round peg people from `world3d/kit.js`.
+Examples: `stories/jede-luege-eine-farbe` (many people, storm, water, crowd), `stories/nach-oben-gefallen` (night town, flying things, clouds), `stories/nur-ein-ich-liebe-dich` (snow, glowing hearts, a flying bird) and `stories/bezahlt-mit-erinnerungen`. The owner likes stories of the kind "In meiner Stadt ...": a small bright toy town with one strange rule, told by somebody it hurt. Every story needs a rule of its own. Never copy a story, line or character from a video that somebody sent or that you saw, and never build figures that look like Roblox, Lego, Minecraft or any other brand: use our own round peg people from `world3d/kit.js`.
 
 - `world.js` in the story folder draws everything: `export function draw(t, T)`. `T.tag`, `T.cut`, `T.words`, `T.env` (voice loudness, for mouths) and `T.end` come from the voice files. `direct.py` can be copied unchanged.
-- `kit.js` gives you `Person` (skin, hair, clothes; `.act(t, mood, {talk, tears, look, turn})` with moods calm, happy, smile, sad, worry, sick, angry, shock; `.arms`, `.walk`, `.sit`, `.at`), `jar`, `icons`, `house`, `tree`, `flakes`, `sign`, `sky`, `sun`, `hemi`, `lamp`, `halo`, `box`, `cyl`, `sph`, `cap`, and `shot(t, a, b, from, to)` for the camera ([x, y, z, look x, y, z, angle]). Also: `orbit(t, a, b, [x, y, z, distance, turn, height], [...])` as an easier camera (visible width is about .34 x distance), `person.dye()` + `.grey({ hair: 0..1 })` to fade colours, `burst` (balls of colour), `water`, `downpour`, `rainbow`, `bunting`, hair style `tails`. Add new props to kit.js.
+- `kit.js` gives you `Person` (skin, hair, clothes; `.act(t, mood, {talk, tears, look, turn})` with moods calm, happy, smile, sad, worry, sick, angry, shock; `.arms`, `.walk`, `.sit`, `.at`), `jar`, `icons`, `house`, `tree`, `flakes`, `sign`, `sky`, `sun`, `hemi`, `lamp`, `halo`, `box`, `cyl`, `sph`, `cap`, and `shot(t, a, b, from, to)` for the camera ([x, y, z, look x, y, z, angle]). Also: `orbit(t, a, b, [x, y, z, distance, turn, height], [...])` as an easier camera (visible width is about .34 x distance), `person.dye()` + `.grey({ hair: 0..1 })` to fade colours, `burst` (balls of colour), `water`, `downpour`, `rainbow`, `bunting`, `rope`, `cloud`, `car`, `bin`, `tub`, `cat`, `stars`, `clock`, hair style `tails`. Add new props to kit.js.
 - Build at least three new places per story. Reusing kit.js is fine, reusing a whole scene is not.
 - Rules learned: faces are flat on the front, so turn people half to the camera in dialogue. Keep props away from faces. People in bed: hide the legs. Heads fill at most half the width. Look at the faces of everybody who speaks: a beard must not cover the mouth. Nobody may stand between the camera and the speaker. The caption covers y 1290 to 1400.
 - A shouted line can come out as a question. Check that the pitch falls at the end, otherwise use another voice (sid 1 with pitch 1.08 works for a shouting boy).
-- Music: `sound.py` of the example has a music box, pads and small chimes. Change melody, chords and mood for each story.
+- Music: `synth.py` holds the instruments and effects (music box, plucks, pads, whoosh, tower bell, drain, thunder, crowd, cat ...), `stories/nach-oben-gefallen/sound.py` shows how to use it. Change melody, chords and mood for each story.
+- `render_long.sh` loads kit.js again for every chunk: do not edit kit.js while something renders. If the machine restarts, start it again, finished chunks are kept.
+- Never rely on something that an earlier scene set (legs, visibility, grey): chunks start in the middle. Reset it at the top of the scene.
+- While one video renders, write the next story.
 - Draw a contact sheet with about 30 times and look at every shot before the full render: a 3D frame takes about half a second, a video 15 to 25 minutes. Then `./render_long.sh stories/<slug> 1` in the background, and `finish.sh` as usual.
