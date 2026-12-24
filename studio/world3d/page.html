@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:Slab;src:url(/fonts/alfa-slab-one.ttf)}body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+await document.fonts.load('40px Slab');
+const m = await import('/story/world.js');
+window.shootFrame = (t) => { m.draw(t, window.T); return document.getElementById('c').toDataURL('image/jpeg', .93); };
+window.ready = true;
+</script>

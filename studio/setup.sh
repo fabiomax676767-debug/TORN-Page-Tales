@@ -12,6 +12,12 @@ import glob
 for n in ["alfa-slab-one","homemade-apple","special-elite"]:
     f=TTFont(glob.glob(f"node_modules/@fontsource/{n}/files/*-latin-400-normal.woff2")[0]); f.flavor=None; f.save(n+".ttf")'
 fi
+# 3D stories: three.js and headless Chromium
+[ -d "$B/three/node_modules/three" ] || (mkdir -p "$B/three" && cd "$B/three" && npm init -y >/dev/null 2>&1 && npm i --silent three@0.170.0 >/dev/null 2>&1)
+python3 -c "import playwright" 2>/dev/null || pip install --break-system-packages -q playwright 2>&1 | grep -v WARNING || true
+python3 -c "
+from playwright.sync_api import sync_playwright as s
+with s() as p: p.chromium.launch().close()" 2>/dev/null || python3 -m playwright install chromium || echo "no Chromium: 3D stories are not possible here, make paper-cut stories"
 cd "$B/models"; K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0; S=https://github.com/k2-fsa/sherpa-onnx/releases/download
 [ -e voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin $K/voices-v1.0.bin
 [ -e kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx $K/kokoro-v1.0.onnx

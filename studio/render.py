@@ -3,7 +3,7 @@ import sys, json, subprocess, os, importlib.util
 from sets import *
 import soundfile as sf
 from brand import mark
-FPS=30; STORY=os.path.abspath(sys.argv[1]); part=sys.argv[2]; test=[float(x) for x in sys.argv[3:]]
+FPS=30; STORY=os.path.abspath(sys.argv[1]); part=sys.argv[2]; _r=[x for x in sys.argv[3:] if x.startswith("range=")]; test=[float(x) for x in sys.argv[3:] if not x.startswith("range=")]
 OUT=BUILD+"/"+os.path.basename(STORY)+"/"; _s=importlib.util.spec_from_file_location("story",STORY+"/story.py"); story=importlib.util.module_from_spec(_s); _s.loader.exec_module(story)
 D=json.load(open(OUT+f"v{part}.json")); LN=D["lines"]; st=[l["start"] for l in LN]; en=[l["end"] for l in LN]
 def P(t,a,b): return max(0.,min(1.,(t-a)/(b-a)))
@@ -63,14 +63,15 @@ for i,q in enumerate(caps):
     fs=88 if len(txt)<=13 else 76 if len(txt)<=17 else 66
     r=np.random.default_rng(i); w=WHO[i]; low="".join(ch for ch in txt.lower() if ch.isalnum() or ch==" "); em=any(e in low for e in EM); cs=story.ROLES[w].get("caption"); pc_,cc_=(hexc(cs[0]),hexc(cs[1])) if cs else (RED,BONE) if em else (BONE,INK)
     CAP.append((a,b,stripe_text(txt,int(fs*(1.12 if em or w!="N" else 1)),col=cc_,paper=pc_,cx=W/2-10,cy=1345,seed=500+i),float(r.uniform(-2.2,2.2)),txt))
+SINGLE=story.META.get("single",False)
 TAG=stripe_text("PART 1 OF 2" if part=="1" else "PART 2 OF 2",34,col=BONE,paper=RED,cx=W/2,cy=176,px=24,py=14,seed=9)
 # end card
-card=np.zeros((H,W,3),np.uint8); blit(card,gradpaper(RED,RED*.72,700) if part=="1" else gradpaper(NAVY,DARK*1.6,700))
+card=np.zeros((H,W,3),np.uint8); blit(card,gradpaper(RED,RED*.72,700) if part=="1" and not SINGLE else gradpaper(NAVY,DARK*1.6,700))
 def cardlines(ls):
     for s,fs,y,cc,pp in ls: blit(card,stripe_text(s,fs,col=cc,paper=pp,cx=W/2,cy=y,seed=int(y)),rot=-1.5)
 for L in mark(W/2,560,250): blit(card,L)
-if part=="1": cardlines([("PART 2",170,985,INK,BONE),(story.META["teaser"],62,1190,BONE,INK)])
-else: cardlines([("TORN PAGE",128,960,INK,BONE),("TALES",128,1140,INK,LAMP),("Stories in two parts",54,1330,BONE,INK)])
+if part=="1" and not SINGLE: cardlines([("PART 2",170,985,INK,BONE),(story.META["teaser"],62,1190,BONE,INK)])
+else: cardlines([("TORN PAGE",128,960,INK,BONE),("TALES",128,1140,INK,LAMP),("A new story every day" if SINGLE else "Stories in two parts",54,1330,BONE,INK)])
 r=np.random.default_rng(77); EY=np.linspace(-20,H+20,130); EX=W/2+60*np.sin(EY/210)+np.convolve(r.uniform(-70,70,130),np.ones(3)/3,'same')
 sheets=None
 VIG=np.zeros((H,W),np.float32); yy,xx=np.mgrid[0:H,0:W]; VIG=1-.34*np.clip(np.hypot((xx-W/2)/(W*.78),(yy-H*.47)/(H*.62))-.45,0,1)**1.5; VIG=(np.repeat(VIG[...,None],3,2)*255).astype(np.uint8)
@@ -94,7 +95,7 @@ def frame(t):
         if p<1: blit(f,sheets[0],-760*e,40*e,1,5*e,(0,H)); blit(f,sheets[1],760*e,70*e,1,-6*e,(W,H))
     f=cv2.multiply(f,VIG,scale=1/255)
     if t<END:
-        blit(f,TAG,rot=-1.2)
+        if not SINGLE: blit(f,TAG,rot=-1.2)
         for a,b,L,ro,_ in CAP:
             if a<=t<b: q=min(1,(t-a)/.11); blit(f,L,0,(1-q)*16,.90+.10*q+.03*math.sin(math.pi*q),ro,al=min(1,.35+q))
     k=int(t*10)%4; f=cv2.subtract(cv2.add(f,GP[k]),GN[k]); return f
@@ -103,6 +104,6 @@ if test:
     im=[cv2.resize(frame(t),(360,640),interpolation=cv2.INTER_AREA) for t in test]
     n=6; im+= [np.zeros_like(im[0])]*((-len(im))%n); cv2.imwrite(OUT+f"test{part}.jpg",np.vstack([np.hstack(im[i:i+n]) for i in range(0,len(im),n)]))
     print("TOT",TOT,[x[4] for x in CAP]); sys.exit()
-N=int(round(TOT*FPS)); ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-g","60","-threads","1",OUT+f"tmp{part}.mp4"],stdin=subprocess.PIPE)
-for i in range(N): ff.stdin.write(cv2.cvtColor(frame(i/FPS),cv2.COLOR_BGR2RGB).tobytes())
-ff.stdin.close(); assert ff.wait()==0; os.rename(OUT+f"tmp{part}.mp4",OUT+f"video{part}.mp4"); print(part,"done",N)
+N=int(round(TOT*FPS)); a0,a1=(0,N) if not _r else [min(N,int(round(float(q)*FPS))) for q in _r[0][6:].split(",")]; tmp=OUT+f"tmp{part}_{a0}.mp4"; final=OUT+(f"video{part}.mp4" if not _r else f"video{part}_{a0:05d}.mp4"); ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-g","60","-threads","1",tmp],stdin=subprocess.PIPE)
+for i in range(a0,a1): ff.stdin.write(cv2.cvtColor(frame(i/FPS),cv2.COLOR_BGR2RGB).tobytes())
+ff.stdin.close(); assert ff.wait()==0; os.rename(tmp,final); print(final,"done",a1-a0)
