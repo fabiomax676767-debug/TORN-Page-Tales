@@ -60,9 +60,11 @@ audio.py needs the timeline that render.py writes, so draw a contact sheet first
 3. Upload only after 9:00 Berlin time: YouTube's daily upload quotas reset then. Run the Zapier workflow "Torn Page Tales - Upload Story" (id 01a2a5d8-3951-7153-a8ce-3fd934f99fe4) with `run_workflow` and
    `{"parts":[{"title","description","videoUrl","tags","publishAt"},{...}]}`. Two standalone stories are simply two entries. publishAt is ISO time with zone. Part 1 between 17:00 and 19:00 Berlin time, Part 2 four to six hours later, different minutes every day (viewers are mostly in the US). YouTube releases them itself.
    The workflow checks for the same title first, so it can be run again safely.
-4. If it fails with 429: upload Part 1 with Windsor (`youtube_upload_video`, account 255128, private, publish_at). The free Windsor plan allows one upload a day. Try the Zapier workflow again for Part 2 thirty minutes later. Never work around a limit in any other way.
+4. If the Zapier upload fails (429 or anything else): first check that the video is really not on the channel, then schedule it with Buffer (`create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled). Buffer takes one YouTube video a day. For a second one use Windsor (`youtube_upload_video`, account 255128, private, publish_at), which also allows one a day. Never upload the same video twice and never work around a limit in any other way.
 5. Verify on YouTube (Zapier, YouTube GET request on /videos with part=status,processingDetails) that both are processed and scheduled.
-6. Tell the owner in German in 3 to 5 lines: story, times, links, anything that went wrong. Never say something is online that was not checked.
+6. TikTok: every video also goes to the owner's TikTok account through Buffer. `upload_asset` with the raw GitHub link, then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, for two-part stories "Part 1" or "Part 2", at most 5 hashtags, no #shorts. First video 13:00 to 18:00 Berlin time, second three to six hours later, other minutes than YouTube. Buffer's free plan holds 10 scheduled posts per channel.
+   Also look at yesterday's posts (`list_posts`, status error or sent) and report anything that did not go out.
+7. Tell the owner in German in 3 to 5 lines: story, times, links, anything that went wrong. Never say something is online that was not checked.
 
 If something cannot be finished well, publish nothing that day and say so. A bad video is worse than none.
 
