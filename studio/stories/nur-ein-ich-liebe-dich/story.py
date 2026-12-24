@@ -1,5 +1,5 @@
 META=dict(slug="nur-ein-ich-liebe-dich", name="Nur ein Ich liebe dich", lang="de", single=True, teaser="",
- titles=["Hier kannst du nur 1x im Leben „Ich liebe dich“ sagen 💔 #storytime #kurzgeschichte #animation #shorts"],
+ titles=["Du kannst nur 1x im Leben „Ich liebe dich“ sagen 💔 #storytime #kurzgeschichte #animation #shorts"],
  descriptions=["Das Herz von meiner Mama war schon immer dunkel. Ich wusste nicht, warum."],
  tags=["story","kurzgeschichte","traurige geschichte","animation deutsch","3d animation","mama"])
 ROLES={"N":dict(engine="super3",sid=0,speed=1.10,pace=16.3),
