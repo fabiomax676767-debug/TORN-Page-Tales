@@ -43,7 +43,9 @@ def slide(at,L=1.1,g=.12): n=int(L*SR); q=np.arange(n)/n; add(fx,bp(nz(n),500,38
 def rip(at,g=.5): 
     n=int(.62*SR); q=np.arange(n)/n; k=np.repeat(r.random(n//160+1),160)[:n]**2; add(fx,bp(nz(n),700,9500)*(.35+k*1.3)*np.minimum(1,q*14)*(1-q)**.6,at,g)
 TG=T["tags"]; W=T["words"]; nn=lambda s:"".join(ch for ch in s.lower() if ch.isalnum())
-def wt(tag,word,nth=0): return [w for w in W[TG[tag]] if nn(w[0])==word][nth][1]
+ALIAS=story.META.get("alias",{})
+def wt(tag,word,nth=0):
+    word,nth=ALIAS.get(f"{tag}:{word}:{nth}",(word,nth)); return [w for w in W[TG[tag]] if nn(w[0])==word][nth][1]
 C=lambda tag:c[TG[tag]]; E=lambda tag:en[TG[tag]]; S=lambda tag:st[TG[tag]]
 def load(k): x,_=sf.read(OUT+f"v{part}_{k}.wav"); o=np.zeros(N); o[:min(N,len(x))]=x[:N]; return o
 gate=lambda x:np.convolve((np.abs(x)>.003).astype(float),np.ones(int(.12*SR))/int(.12*SR),'same').clip(0,1)

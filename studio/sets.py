@@ -349,6 +349,7 @@ class Call:
         s.bg=gradpaper(hexc("0D1828"),hexc("070C16"),750); s.scr=torn(rect(70,270,940,880),hexc("14303C"),751,rim=7,amp=4,rimcol=hexc("7FA3AE"))
         s.head=strip("911 CALL",92,W/2,330,BONE,RED,752); s.tm=strip("3:12 AM",62,W/2,470,INK,LAMP,753); s.bar=torn(rect(0,-100,24,200),hexc("FFD873"),754,rim=4,amp=2,shadow=(3,5,6,.4),rimcol=hexc("FFF6D8"))
         s.g=glow(540,760,760,hexc("FFC845")*.30); s.ad=[strip("14",150,250,985,INK,BONE,755),strip("MAPLE",104,590,970,INK,BONE,756),strip("STREET",104,640,1085,INK,BONE,757)] if addr else []
+        if addr and "ADDR" in SIGNS: s.ad=[strip(SIGNS["ADDR"][0],100,W/2-20,955,INK,BONE,755),strip(SIGNS["ADDR"][1],150,W/2+210,1085,INK,BONE,756)]  # street first, then the number
     def draw(s,f,t,cam,amp,wt=None):
         B(f,s.bg,0,0,cam,.3); B(f,s.scr,1,t,cam,1); addglow(f,s.g,k=min(1,.3+amp(t)*1.2))
         for i in range(23):

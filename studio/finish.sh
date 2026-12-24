@@ -7,6 +7,6 @@ mv "$O/tmp-$2.mp4" "$F"; ffmpeg -y -loglevel error -i "$F" -ac 1 -ar 16000 "$O/c
 ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$F"
 cd "$HERE" && python3 -c '
 import sys; from vox import *
-r=asr_(); x,sr=sf.read(sys.argv[1],dtype="float32")
-for a in range(0,int(len(x)/sr),20): print("heard",a,hear(r,x[a*sr:(a+21)*sr],sr).text)' "$O/check$2.wav" 2>/dev/null
+r=asr_(sys.argv[2]); x,sr=sf.read(sys.argv[1],dtype="float32")
+for a in range(0,int(len(x)/sr),20): print("heard",a,hear(r,x[a*sr:(a+21)*sr],sr).text)' "$O/check$2.wav" "$(grep -q 'lang="de"' "$HERE/$1/story.py" "$1/story.py" 2>/dev/null && echo de || echo en)" 2>/dev/null
 echo "$F"

@@ -19,7 +19,9 @@ python3 -c "
 from playwright.sync_api import sync_playwright as s
 with s() as p: p.chromium.launch().close()" 2>/dev/null || python3 -m playwright install chromium || echo "no Chromium: 3D stories are not possible here, make paper-cut stories"
 cd "$B/models"; K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0; S=https://github.com/k2-fsa/sherpa-onnx/releases/download
-[ -e voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin $K/voices-v1.0.bin
-[ -e kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx $K/kokoro-v1.0.onnx
-for u in tts-models/sherpa-onnx-pocket-tts-2026-01-26 tts-models/sherpa-onnx-supertonic-tts-int8-2026-03-06 asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8; do [ -e "$(basename $u)" ] || curl -sSfL $S/$u.tar.bz2 | tar xj --no-same-owner; done
+[ "$1" != english ] || [ -e voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin $K/voices-v1.0.bin
+[ "$1" != english ] || [ -e kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx $K/kokoro-v1.0.onnx
+# German voices and German speech check. The English ones (kokoro, pocket, supertonic 2, parakeet v2) are only needed for English stories: ./setup.sh english
+L="tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"; [ "$1" = english ] && L="$L tts-models/sherpa-onnx-pocket-tts-2026-01-26 tts-models/sherpa-onnx-supertonic-tts-int8-2026-03-06 asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
+for u in $L; do [ -e "$(basename $u)" ] || curl -sSfL $S/$u.tar.bz2 | tar xj --no-same-owner; done
 echo "studio ready in $B"

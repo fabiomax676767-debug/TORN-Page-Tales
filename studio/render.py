@@ -12,7 +12,10 @@ C=lambda t,a,b,z0,z1,x0=0,x1=0,y0=0,y1=0:(lambda p:(x0+(x1-x0)*p,y0+(y1-y0)*p,z0
 def shock(t,ts): return sum(math.exp(-(t-k)*16) for k in ts if 0<=t-k<.4)
 
 c=[cut(i) for i in range(len(LN))]; TG={l["tag"]:i for i,l in enumerate(LN)}; WD=[l["words"] for l in LN]
+ALIAS=story.META.get("alias",{}); DEU=story.META.get("lang")=="de"
+import eng; eng.SIGNS.update(story.META.get("signs",{}))
 def wt(tag,word,nth=0):
+    word,nth=ALIAS.get(f"{tag}:{word}:{nth}",(word,nth))
     k=[w for w in WD[TG[tag]] if N_(w[0])==word]; return k[nth][1]
 N_=lambda s:"".join(ch for ch in s.lower() if ch.isalnum())
 def envl(k):
@@ -64,14 +67,14 @@ for i,q in enumerate(caps):
     r=np.random.default_rng(i); w=WHO[i]; low="".join(ch for ch in txt.lower() if ch.isalnum() or ch==" "); em=any(e in low for e in EM); cs=story.ROLES[w].get("caption"); pc_,cc_=(hexc(cs[0]),hexc(cs[1])) if cs else (RED,BONE) if em else (BONE,INK)
     CAP.append((a,b,stripe_text(txt,int(fs*(1.12 if em or w!="N" else 1)),col=cc_,paper=pc_,cx=W/2-10,cy=1345,seed=500+i),float(r.uniform(-2.2,2.2)),txt))
 SINGLE=story.META.get("single",False)
-TAG=stripe_text("PART 1 OF 2" if part=="1" else "PART 2 OF 2",34,col=BONE,paper=RED,cx=W/2,cy=176,px=24,py=14,seed=9)
+TAG=stripe_text((f"TEIL {part} VON 2" if DEU else f"PART {part} OF 2"),34,col=BONE,paper=RED,cx=W/2,cy=176,px=24,py=14,seed=9)
 # end card
 card=np.zeros((H,W,3),np.uint8); blit(card,gradpaper(RED,RED*.72,700) if part=="1" and not SINGLE else gradpaper(NAVY,DARK*1.6,700))
 def cardlines(ls):
     for s,fs,y,cc,pp in ls: blit(card,stripe_text(s,fs,col=cc,paper=pp,cx=W/2,cy=y,seed=int(y)),rot=-1.5)
 for L in mark(W/2,560,250): blit(card,L)
-if part=="1" and not SINGLE: cardlines([("PART 2",170,985,INK,BONE),(story.META["teaser"],62,1190,BONE,INK)])
-else: cardlines([("TORN PAGE",128,960,INK,BONE),("TALES",128,1140,INK,LAMP),("A new story every day" if SINGLE else "Stories in two parts",54,1330,BONE,INK)])
+if part=="1" and not SINGLE: cardlines([("TEIL 2" if DEU else "PART 2",170,985,INK,BONE),(story.META["teaser"],62,1190,BONE,INK)])
+else: cardlines([("TORN PAGE",128,960,INK,BONE),("TALES",128,1140,INK,LAMP),(("Jeden Tag neue Storys" if DEU else "A new story every day" if SINGLE else "Stories in two parts"),54,1330,BONE,INK)])
 r=np.random.default_rng(77); EY=np.linspace(-20,H+20,130); EX=W/2+60*np.sin(EY/210)+np.convolve(r.uniform(-70,70,130),np.ones(3)/3,'same')
 sheets=None
 VIG=np.zeros((H,W),np.float32); yy,xx=np.mgrid[0:H,0:W]; VIG=1-.34*np.clip(np.hypot((xx-W/2)/(W*.78),(yy-H*.47)/(H*.62))-.45,0,1)**1.5; VIG=(np.repeat(VIG[...,None],3,2)*255).astype(np.uint8)

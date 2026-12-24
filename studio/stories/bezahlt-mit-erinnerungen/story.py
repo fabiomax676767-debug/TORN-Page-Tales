@@ -1,0 +1,41 @@
+META=dict(slug="bezahlt-mit-erinnerungen", name="Bezahlt mit Erinnerungen", lang="de", single=True, teaser="",
+ titles=["In dieser Stadt bezahlst du mit Erinnerungen 😢 #story #traurig #animation #geschichte #shorts"],
+ descriptions=["Meine Mama hat alles verkauft, um mich zu retten. Sogar mich."],
+ tags=["story","traurige geschichte","animation deutsch","kurzgeschichte","dystopie"],
+ # the scenes ask for the English words of the first version: scene:word:which one -> German word
+ alias={"prices:a:1":("ein",1),"prices:bread:0":("brot",0),"prices:one:0":("einen",0),"prices:bike:0":("fahrrad",0),"rich:they:1":("sie",0),"rich:everything:0":("alles",0),
+  "sold:kiss:0":("kuss",0),"sold:wedding:0":("hochzeit",0),"sold:day:0":("hochzeit",0),"sold:sound:0":("rauschen",0),"sold:ocean:0":("meer",0),"night:and:0":("und",0),"night:and:1":("und",1),
+  "wake:and:0":("und",0),"wake:she:0":("sie",0),"price:years:0":("jahre",0),"price:ten:0":("zehn",0),"ten:old:0":("alt",0),"lost:lost:0":("verlaufen",0),"all:so:0":("damit",0),
+  "shop:shop:0":("laden",0),"shop:and:0":("und",0),"shop:take:0":("nimm",0),"shop:take:1":("nimm",1),"shop:just:0":("gib",0),"shop:mine:0":("meine",0),"shop:them:0":("alle",0),"shop:back:0":("zurück",0),
+  "gone:gone:0":("weg",0),"jar:reached:0":("unter",0),"jar:put:0":("glas",0),"jar:one:0":("glas",0),"refused:refused:0":("einzige",0),"refused:buy:0":("abkaufen",0),
+  "home:i:1":("und",0),"home:opened:0":("aufgemacht",0),"memory:and:0":("und",0),"look:then:0":("dann",0)})
+ROLES={"N":dict(engine="super3",sid=5,speed=1.10,pace=16.5),
+ "M":dict(engine="super3",sid=2,speed=.97,pace=13.5,caption=("FFC845","0E1A2B")),
+ "S":dict(engine="super3",sid=9,speed=.95,pace=13,caption=("2F62B5","EFE7D6")),
+ "D":dict(engine="super3",sid=4,speed=.92,pace=11,caption=("86B7B4","0E1A2B"))}
+EMPHASIS=["erinnerungen","ganzen sommer","eine regel","alles andere","ersten kuss","hochzeit","meer","richtig krank","den preis","zehn jahre alt","mich verkauft","geburtstag","gutenachtgeschichte","leben kann","angeschrien","kleines glas","geweint","ersten mal","kein geld","haben wollten"]
+P1=[
+("N","In meiner Stadt gibt es kein Geld. Hier bezahlst du mit Erinnerungen.",.35,"hook"),
+("N","Ein Brot kostet einen langweiligen Nachmittag. Ein neues Fahrrad kostet einen ganzen Sommer.",.3,"prices"),
+("N","Und die Reichen oben auf dem Hügel? Die haben alles. Sie wissen nur nicht mehr, warum sie es haben wollten.",.4,"rich"),
+("N","Meine Mama hatte nur eine Regel.",.2,"rule"),
+("M","Ich verkaufe nie eine Erinnerung, in der du bist.",.4,"rule2"),
+("N","Also hat sie alles andere verkauft. Ihren ersten Kuss. Ihre Hochzeit. Das Rauschen vom Meer.",.35,"sold"),
+("N","Aber jeden Abend hat sie mir vom Tag meiner Geburt erzählt. Und wie sie mich angesehen hat und gesagt hat:",.2,"night"),
+("M","Da bist du ja.",.6,"night2"),
+("N","Im Winter, als ich zehn wurde, bin ich krank geworden. Richtig krank.",.35,"sick"),
+("N","Die Ärztin hat meine Mama angesehen und ihr den Preis gesagt.",.25,"clinic"),
+("D","Zehn Jahre.",.55,"price"),
+("N","Ich war zehn Jahre alt.",.9,"ten"),
+("N","Als ich aufgewacht bin, konnte ich wieder atmen. Und neben meinem Bett saß eine Frau. Sie hat mich angelächelt und gefragt:",.25,"wake"),
+("M","Hallo, mein Kleiner. Hast du dich verlaufen?",.8,"lost"),
+("N","Sie hatte mich verkauft. Jeden Geburtstag. Jede Gutenachtgeschichte. Alles. Damit ich leben kann.",.45,"all"),
+("N","Ich bin zum Laden gerannt und hab den alten Mann angeschrien. Nimm meine! Nimm sie alle! Gib mir nur meine Mama zurück!",.35,"shop"),
+("S","Das geht nicht. Sie sind schon weg.",.35,"gone"),
+("N","Aber dann hat er unter die Theke gegriffen und mir ein kleines Glas in die Hand gedrückt.",.25,"jar"),
+("S","Das ist die einzige, die ich ihr nicht abkaufen wollte.",.45,"refused"),
+("N","Ich bin nach Hause gerannt. Und hab es direkt vor ihr aufgemacht.",.4,"home"),
+("N","Ein Krankenhauszimmer. Draußen hat es geregnet. Und jemand hat geweint, zum allerersten Mal.",.55,"memory"),
+("N","Sie hat das Glas angesehen. Und dann mich.",.55,"look"),
+("M","Da bist du ja.",1.6,"end")]
+P2=[]

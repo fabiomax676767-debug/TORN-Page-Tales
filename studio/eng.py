@@ -90,6 +90,7 @@ def blit(f,L,tx=0,ty=0,s=1.0,rot=0,piv=None,al=1.0,sx=1.0,sy=1.0):
         over(f[Y0:Y1,X0:X1],src[:Y1-Y0,:X1-X0],al); return
     M=np.float32([[a,b,ox-X0],[d,e,oy-Y0]]); w=cv2.warpAffine(L.img,M,(X1-X0,Y1-Y0),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)); over(f[Y0:Y1,X0:X1],w,al)
 FD=BUILD+"/fonts/"
+SIGNS={}  # English sign text -> text in the language of the story
 def font(n,s): return ImageFont.truetype(FD+n+".ttf",s)
 def textmask(txt,n,s,sp=0):
     F=font(n,s); b=F.getbbox(txt); w=int(b[2]-b[0]+sp*len(txt)+20); h=int(b[3]-b[1]+20); im=Image.new("L",(w,h),0); D=ImageDraw.Draw(im)
@@ -100,9 +101,11 @@ def textmask(txt,n,s,sp=0):
     else: D.text((10-b[0],10-b[1]),txt,font=F,fill=255)
     return np.array(im)
 def textlayer(txt,n,s,col,x,y,anchor="l",sp=0):
+    txt=SIGNS.get(txt,txt)
     m=textmask(txt,n,s,sp).astype(np.float32)/255; h,w=m.shape; x0=x-10 if anchor=="l" else x-w/2
     o=np.zeros((h,w,4),np.float32); o[...,:3]=m[...,None]*col; o[...,3]=m*255; return Layer(o.astype(np.uint8),x0,y-10)
 def stripe_text(txt,s,col=INK,paper=BONE,fontn="alfa-slab-one",cx=W/2,cy=H/2,px=34,py=22,seed=0,rim=0,rot=0,sp=1):
+    txt=SIGNS.get(txt,txt)
     m=textmask(txt,fontn,s,sp).astype(np.float32)/255; h,w=m.shape; w2,h2=w-20+2*px,h-20+2*py; r=np.random.default_rng(seed); j=lambda:r.uniform(-5,5)
     P=[(cx-w2/2+j(),cy-h2/2+j()),(cx+w2/2+j(),cy-h2/2+j()),(cx+w2/2+j(),cy+h2/2+j()),(cx-w2/2+j(),cy+h2/2+j())]
     def paint(c,x0,y0):
