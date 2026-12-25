@@ -1,0 +1,37 @@
+META=dict(slug="jedes-geraeusch-kostet", name="Jedes Geräusch kostet Geld", lang="de", single=True, teaser="",
+ titles=["In dieser Stadt kostet jedes Geräusch Geld 🤫 #storytime #kurzgeschichte #emotional #shorts"],
+ descriptions=["Meine Mama hat noch nie ein Wort mit mir geredet. Bis es gebrannt hat."],
+ tags=["story","kurzgeschichte","emotionale geschichte","animation deutsch","3d animation","mama"])
+ROLES={"N":dict(engine="super3",sid=0,speed=1.10,pace=16.3),
+ "M":dict(engine="super3",sid=2,speed=1.0,pace=13,caption=("FFC845","0E1A2B")),
+ "B":dict(engine="super3",sid=6,speed=1.0,pace=13.5,caption=("2F62B5","EFE7D6")),
+ "S1":dict(engine="super3",sid=8,speed=.8,pace=9,notes=["G3"],caption=("7FD3FF","0E1A2B")),
+ "S2":dict(engine="super3",sid=4,speed=.8,pace=9,notes=["G4","A4","G4"],caption=("C9A2FF","0E1A2B")),
+ "S3":dict(engine="super3",sid=9,speed=.8,pace=9,notes=["C4"],caption=("8EE06A","0E1A2B")),
+ "S4":dict(engine="super3",sid=3,speed=.8,pace=9,notes=["B4"],caption=("FF8FB8","0E1A2B"))}
+EMPHASIS=["jedes geräusch","kostet geld","tausend","jetzt pleite","noch nie ein wort","ihre stimme","ein einziges lied","gegenüber gebrannt","alle geschlafen","hat sie geschrien","das erste","ein hamster","die rechnung","mein lied","war weg","geklopft","die ganze straße","genau einen euro","aber jeder","ein wort","letzte wort"]
+P1=[
+("N","In meiner Stadt kostet jedes Geräusch Geld.",.3,"hook"),
+("N","Ein Wort kostet einen Euro. Lachen kostet zehn. Und ein Schrei kostet tausend.",.35,"prices"),
+("N","Unser Nachbar redet im Schlaf. Der ist jetzt pleite.",.4,"sleep"),
+("N","Die Reichen singen den ganzen Tag. Aber in unserer Straße schreiben alle auf Tafeln.",.4,"rich"),
+("N","Meine Mama hat noch nie ein Wort mit mir geredet. Ich wusste nicht mal, wie ihre Stimme klingt.",.4,"mama"),
+("N","Aber sie hat gespart. Zehn Jahre lang. Für ein einziges Lied. Zu meinem Geburtstag.",.45,"save"),
+("N","In der Nacht davor hat das Haus gegenüber gebrannt. Und da drin haben alle geschlafen.",.4,"fire"),
+("N","Mama stand am Fenster. Mit dem ganzen Geld im Arm. Und dann hat sie geschrien.",.25,"window"),
+("M","Feuer! Wacht auf! Alle raus!",.6,"shout"),
+("N","Das war das Erste, was ich jemals von ihr gehört hab.",.5,"first"),
+("N","Elf Leute sind rausgekommen. Und ein Hamster.",.4,"out"),
+("N","Und am Morgen kam die Rechnung.",.3,"bill"),
+("B","Fünf Wörter. Geschrien. Das macht fünftausend Euro.",.45,"sum"),
+("N","Das Glas war leer. Mein Lied war weg.",.6,"empty"),
+("N","Und dann hat es geklopft. Klopfen kostet zwei Euro.",.4,"knock"),
+("N","Draußen stand die ganze Straße. Und jeder hatte genau einen Euro in der Hand.",.5,"street"),
+("S1","Zum",.12,"s1"),
+("S2","Geburtstag",.12,"s2"),
+("S3","viel",.12,"s3"),
+("S4","Glück",.55,"s4"),
+("N","Keiner von uns konnte sich ein Lied leisten. Aber jeder ein Wort.",.5,"each"),
+("N","Und das letzte Wort hat Mama gesagt.",.55,"last"),
+("M","Nele.",1.7,"end")]
+P2=[]

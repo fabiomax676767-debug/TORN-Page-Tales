@@ -16,9 +16,9 @@ What made it work, and what every new story needs:
 
 A day is three different standalone stories. Mix the moods: one with action and danger, one that touches the heart, one that is funny, eerie or surprising. A story in two parts is possible (17:00 and 20:00) but at most once a week.
 
-Own ideas that are still free (cross out what was used, add new ones): every sound costs money, so the poor are silent, and a mother has saved up for one song; everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you; every wish on a birthday candle comes true and takes something from the neighbour.
+Own ideas that are still free (cross out what was used, add new ones): everybody has a small weather cloud of his own over the head, and the brother with the brightest sun always has wet shoes; every promise ties a red rope between two people until it is kept; everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you.
 
-Already used: batteries, shrinking, vanishing houses, honest mirror images, lava floor.
+Already used: batteries, shrinking, vanishing houses, honest mirror images, lava floor, sounds that cost money, rewinding one day, birthday wishes that rob the neighbour.
 
 Look at HISTORY.md first. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
@@ -105,6 +105,8 @@ Examples: `stories/jede-luege-eine-farbe` (many people, storm, water, crowd), `s
 - Build at least three new places per story. Reusing kit.js is fine, reusing a whole scene is not.
 - Rules learned: faces are flat on the front, so turn people half to the camera in dialogue. Keep props away from faces. People in bed: hide the legs. Heads fill at most half the width. Look at the faces of everybody who speaks: a beard must not cover the mouth. Nobody may stand between the camera and the speaker. The caption covers y 1290 to 1400.
 - A shouted line can come out as a question. Check that the pitch falls at the end, otherwise use another voice (sid 1 with pitch 1.08 works for a shouting boy).
+- Singing: give a role `notes=["G4","A4","G4"]` (one note per syllable, men about an octave lower) and voice.py sings the word instead of speaking it. See `stories/jedes-geraeusch-kostet`.
+- More things to copy: price tags and chest counters, flames, coin jar (`jedes-geraeusch-kostet`); tape-rewind effect, open car with passengers, school bus, falling bridge (`ein-tag-zurueck`); dog, teddy, birthday cake with candles to blow out, grumpy cloud (`der-wunsch-krieg`).
 - Music: `synth.py` holds the instruments and effects (music box, plucks, pads, whoosh, tower bell, drain, thunder, crowd, cat ...), `stories/nach-oben-gefallen/sound.py` shows how to use it. Change melody, chords and mood for each story.
 - `render_long.sh` loads kit.js again for every chunk: do not edit kit.js while something renders. If the machine restarts, start it again, finished chunks are kept.
 - Never rely on something that an earlier scene set (legs, visibility, grey): chunks start in the middle. Reset it at the top of the scene.

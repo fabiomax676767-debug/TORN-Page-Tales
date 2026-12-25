@@ -55,6 +55,12 @@ def supert(txt,R):
         x,sr=say_super(SU,say(txt),R["sid"],sp,16); x=bnd(x,sr); s,h,t=score(txt,x,sr)
         if b is None or s>b[2]: b=(x,sr,s,t,0)
     return b
+def sing(x,sr,notes,beat=.40):
+    """Turns one spoken word into sung notes (one per syllable): keeps the voice, replaces the pitch, stretches the vowels."""
+    import pyworld as pw; nn={n:i for i,n in enumerate(("C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"))}; hz=[440*2**((nn[n[:-1]]+12*(int(n[-1])+1)-69)/12) for n in notes]
+    y=x.astype(np.float64); f,t=pw.harvest(y,sr,f0_floor=65,f0_ceil=500); sp=pw.cheaptrick(y,f,t,sr); ap=pw.d4c(y,f,t,sr); n=len(f); v=np.where(f>0)[0]; a,b=v[0],v[-1]; want=int((beat*len(notes)+.12)/.005); k=max(1.,want/max(1,b-a)); q=np.concatenate([np.arange(0,a),np.linspace(a,b,int((b-a)*k)),np.arange(b,n)]); i=np.clip(np.round(q).astype(int),0,n-1)
+    m=len(i); A=a; B=a+int((b-a)*k); u=np.clip((np.arange(m)-A)/max(1,B-A),0,.999)*len(notes); g=np.array([hz[int(z)] for z in u]); g=np.convolve(np.pad(g,(8,8),'edge'),np.ones(17)/17,'valid'); tt=np.arange(m)*.005; g*=1+.012*np.sin(2*np.pi*5.4*tt)*np.clip((tt-.25)/.2,0,1); F=np.where(f[i]>0,g,0.)
+    return pw.synthesize(F,sp[i].copy(order="C"),ap[i].copy(order="C"),sr).astype(np.float32)
 def german(txt,R):
     """Several takes with Supertonic 3; keeps the clear, lively one with a natural pace."""
     best=None; n=len(re.sub(r"[^a-zäöüß]","",say(txt).lower())); want=R.get("pace",14.0); p=R.get("pitch",1.0)
@@ -65,6 +71,7 @@ def german(txt,R):
         if p!=1: x=librosa.resample(x,orig_sr=int(sr*p),target_sr=sr)
         x=bnd(x,sr); s,h,t=score(txt,x,sr); rate=n/(len(x)/sr); q=s*12+min(live(x,sr),5)*.35-abs(rate-want)*.18
         if best is None or q>best[0]: best=(q,x,sr,s,t,rate)
+    if R.get("notes"): best=(best[0],bnd(sing(best[1],best[2],R["notes"]),best[2]),*best[2:])
     np.savez(ck,x=best[1],sr=best[2],s=best[3],t=best[4],rate=best[5]); return best[1:]
 def speak(txt,R): return german(txt,R) if not EN else narr(txt,range(1,9)) if R["engine"]=="pocket" else kokoro(txt,R) if R["engine"]=="kokoro" else supert(txt,R)
 def words(txt,x,sr):

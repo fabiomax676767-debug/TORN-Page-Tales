@@ -2,7 +2,7 @@
 # One-time setup in a fresh workspace: libraries, fonts, voice models. About 1.2 GB, a few minutes.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; B="${STUDIO_BUILD:-/home/claude/build}"; mkdir -p "$B/fonts" "$B/models"
-pip install --break-system-packages -q kokoro-onnx soundfile sherpa-onnx librosa scipy opencv-python-headless pillow fonttools brotli 2>&1 | grep -v WARNING || true
+pip install --break-system-packages -q kokoro-onnx soundfile sherpa-onnx pyworld librosa scipy opencv-python-headless pillow fonttools brotli 2>&1 | grep -v WARNING || true
 gcc -O3 -march=native -shared -fPIC -o "$B/blend.so" "$HERE/blend.c"
 if [ ! -f "$B/fonts/special-elite.ttf" ]; then
   cd "$B/fonts" && npm init -y >/dev/null 2>&1 && npm i --silent @fontsource/alfa-slab-one @fontsource/homemade-apple @fontsource/special-elite >/dev/null 2>&1
