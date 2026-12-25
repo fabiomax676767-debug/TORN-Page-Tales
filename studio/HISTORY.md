@@ -5,7 +5,7 @@
 | - | the-logbook | A lighthouse logbook already holds tomorrow's entry in the keeper's own handwriting | The narrator is the thing that climbed out of the sea | Lighthouse | Not published (old voice) |
 | 2026-12-24 | the-911-call | A little girl calls 911 from the operator's own house: a man is under her bed | A man really lives there; the girl vanished in 1998 and calls to save him | Call centre, old house | English, published 24 Dec, hardly any views |
 | 2026-12-24 | pay-with-memories | A town where you pay with memories; a mother sells everything except the memories with her son in them | To save him she sells ten years of him and no longer knows him; the shopkeeper refused to buy one jar | 3D toy town: memory shop, bedroom, clinic, snowy street | English, not published, replaced by the German version |
-| 2026-12-24 | bezahlt-mit-erinnerungen | German version of pay-with-memories | same | same | German, standalone, 3D. TikTok: 34 likes after 3.5 hours, 60 after 5.5 hours. The owner wants more like this |
+| 2026-12-24 | bezahlt-mit-erinnerungen | German version of pay-with-memories | same | same | German, standalone, 3D. TikTok: 34 likes after 3.5 hours, 60 after 5.5 hours, 1,102 views and 88 likes after 10 hours, watched for 27.6 of 97 seconds on average. The owner wants more like this |
 | 2026-12-25 | der-notruf | German version of the-911-call | same | same | German, paper-cut. Part 1 on TikTok 24 Dec, part 2 not published: the owner dislikes it |
 | 2026-12-25 | jede-luege-eine-farbe | A town where every lie costs you a colour and grey people must leave; a father lies to his children on a flooded roof | The son lies for him, then the whole town, even the mayor: everybody is grey and the gate stays shut | Market square, town gate, breaking dam, roof in the flood | German, standalone, 3D. 25 Dec 13:00 TikTok and YouTube |
 | 2026-12-25 | nach-oben-gefallen | A town where gravity fails every night at twelve; whoever is outside falls into the sky. A boy goes out with a torch to light the way for his lost father | Above the clouds lives everybody who ever fell up; their rope home was always a bit too short, the narrator's washing line completes it, and dad brings the cat | Street with clock tower, bedroom, sky, city of lost things on the clouds | German, standalone, 3D. YouTube: the owner uploaded it himself on 25 Dec 01:04 under another title ("in meiner stadt ...", id zkJzaXKzx_E), so never upload it there again. TikTok: 25 Dec 17:00 |
@@ -34,3 +34,9 @@ On 25 Dec 2026 at 02:16 the owner released all finished videos: spread over 25 a
 Remove a line as soon as the video is confirmed on YouTube. Zapier's YouTube upload answered 429 again on 25 Dec at 02:17.
 
 The owner sometimes uploads a video himself with his own title. Before every YouTube upload compare length and thumbnail (https://i.ytimg.com/vi/<id>/hqdefault.jpg) of the newest videos on the channel, not only the titles.
+
+## Numbers
+
+- 25 Dec 2026, 10:00 (for 24 Dec). TikTok: "bezahlt-mit-erinnerungen" 1,102 views, 88 likes, 1 share, 27.6 seconds average watch time (older videos on the account: 1.4 to 23 seconds). For both 911 stories Buffer had no numbers yet. YouTube: the owner's own upload "in meiner stadt" 2 views, 1 like. The two English 911 Shorts are no longer on the channel, the English "In this town, you pay with memories" is private with 2 views. Lesson: a family that pays for love works best, so the new 13:00 story (sounds cost money) is built the same way with another rule, danger and ending.
+
+Metricool is connected, but no channel is linked in it yet (checked 25 Dec), so it cannot upload to YouTube for now.
