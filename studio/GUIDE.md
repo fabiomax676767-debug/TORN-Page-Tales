@@ -112,3 +112,15 @@ Examples: `stories/jede-luege-eine-farbe` (many people, storm, water, crowd), `s
 - Never rely on something that an earlier scene set (legs, visibility, grey): chunks start in the middle. Reset it at the top of the scene.
 - While one video renders, write the next story.
 - Draw a contact sheet with about 30 times and look at every shot before the full render: a 3D frame takes about half a second, a video 15 to 25 minutes. Then `./render_long.sh stories/<slug> 1` in the background, and `finish.sh` as usual.
+
+## Second format: first-person film with a vote at the end (since 25 Dec 2026)
+
+The owner sent an example and asked for videos with an open end where the viewers decide how it goes on, "in so einer Qualität". First film: `stories/das-eis-bricht`. Only make more of these when he asks for them or when a part 2 is due. Never copy the example (a railway, a brake wheel, a grandfather with round glasses): own places, own people, own story.
+
+- What makes the format: we see through the eyes of one person, own hands in the picture, one single ride without cuts, dialogue instead of a narrator, a danger every few seconds, a riddle in the middle (here: "Welche Lampe?"), and at the end two real choices, A on the left and B on the right, both visible in the picture. Around 61 to 65 seconds.
+- Tools: `pov/pov.js` (cartoon shading, ink lines from the depth picture, painted speckles, faces, padded arms, captions, pills), `pov/render.py` (stills: `python3 pov/render.py stories/<slug> 3.2 11.3 w=430`), `pov/render_long.sh stories/<slug> 8` (about 30 minutes), voices with `voice.py`, sound with `audio.py`, end with `finish.sh`. Fonts: Baloo 2 ExtraBold (`npm i @fontsource/baloo-2`, copy `baloo-2-latin-800-normal.woff2` to `$STUDIO_BUILD/fonts`).
+- Role N is the person who holds the camera. A role with `fx="radio"` sounds like a walkie-talkie.
+- The camera follows a list of times with turn, tilt and angle, or with a point to look at (`KEY` in world.js). Check the fast moments in steps of 0.2 seconds.
+- Keep faces and both choices free of the voting cards: cards between y 300 and 520, the call to comment at y 1436.
+- Part 2 continues with the choice that got more comments. Read the comments first, count A and B, and begin with "Ihr habt entschieden".
+
