@@ -124,3 +124,11 @@ The owner sent an example and asked for videos with an open end where the viewer
 - Keep faces and both choices free of the voting cards: cards between y 300 and 520, the call to comment at y 1436.
 - Part 2 continues with the choice that got more comments. Read the comments first, count A and B, and begin with "Ihr habt entschieden".
 
+## ElevenLabs voices (used once, for das-eis-bricht)
+The owner asked for them on 25 Dec 2026. The shell here cannot reach the ElevenLabs file hosts, so sound files never come here; the cutting and mixing happens in ElevenLabs' own sandbox (`creative_execute_sandbox`, few credits per run).
+1. `account_get_usage` first. On the free plan 10,000 credits a month are about 7 short films, there is no commercial licence, and the title of anything published must contain "elevenlabs.io" or "11.ai". So the daily videos keep the local voices until the account is on a paid plan.
+2. One take per role with `creative_generate_speech` (model eleven_v4, generations_count 1), all lines of the role in one prompt, `[long pause]` between lines, feelings in square brackets. A 60 to 70 second film costs about 1,400 credits. Never repeat a call to retry.
+3. In the sandbox: find the pauses, then `stories/das-eis-bricht/eleven/cut.py` cuts, fits and places the lines and prints times and loudness curves.
+4. Here: `eleven/placeholders.py` turns that print-out into `v1.json` and stand-in voices, so captions, story events and mouths follow the real voices. Then `pov/render.py`, `pov/render_long.sh`, and `STEM=1 python3 audio.py <story> 1` for music and effects without voices.
+5. Push the stem (flac, volume 0.7) and the silent film to the `vorrat` branch, attach both by raw link with `creative_attach_reference_file`, run `eleven/mix.py` and join with `-c:v copy` in the sandbox. Every line should sit 6 dB or more above the music.
+
