@@ -2,7 +2,7 @@
 
 YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. 
 
-**The programme (owner's order of 24 Dec 2026): every day three videos, at 13:00, 17:00 and 20:00 Berlin time, the same video at the same minute on TikTok and on YouTube.** Not at other times and not spread out. Videos are made one day ahead, so a run that is late or fails does not leave a gap.
+**The programme (owner's order of 24 Dec 2026): every day three videos, at 13:00, 17:00 and 20:00 Berlin time, the same video at the same minute on TikTok and on YouTube.** Not at other times and not spread out. Videos are made for the next day that does not have three videos in Buffer yet (since 25 Dec that is the day after tomorrow), so a run that is late or fails does not leave a gap.
 
 **Since 25 Dec 2026 every new video is in the 3D style (section 6) and of one kind: a colourful toy town with one hard rule.** Numbers from TikTok on 24 Dec: "In dieser Stadt bezahlst du mit Erinnerungen" had 34 likes after 3.5 hours and 60 after 5.5 hours. The paper-cut story "Der Notruf" had 3 likes after 6.5 hours; the owner dislikes it and does not want this style or this kind of horror story any more. His order: "Mach lieber solche."
 
@@ -18,7 +18,7 @@ A day is three different standalone stories. Mix the moods: one with action and 
 
 Own ideas that are still free (cross out what was used, add new ones): every sound costs money, so the poor are silent, and a mother has saved up for one song; everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you; every wish on a birthday candle comes true and takes something from the neighbour.
 
-Already used, also in the stock listed at the end of HISTORY.md: batteries, shrinking, vanishing houses, honest mirror images, lava floor. Stock videos are not published until the owner says so.
+Already used: batteries, shrinking, vanishing houses, honest mirror images, lava floor.
 
 Look at HISTORY.md first. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
@@ -89,7 +89,7 @@ audio.py needs the timeline that render.py writes, so draw a contact sheet first
    First check that a video is not on the channel already. Never upload the same video twice and never work around a limit in any other way.
    Never mark a video as made for kids: the stories are for teenagers and adults, and the owner does not want it.
 4. Verify on YouTube (Zapier, YouTube GET request on /videos with part=status,processingDetails) that the Windsor video is processed and scheduled, and in Buffer that the others are scheduled.
-5. TikTok: all three videos through Buffer, dueAt exactly 13:00, 17:00 and 20:00. `upload_asset` with the raw GitHub link (the same asset serves TikTok and YouTube), then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, exactly 5 hashtags (TikTok allows no more), no #shorts: `#storytimedeutsch #kurzgeschichte #animation #fürdich` plus one for the mood (#emotional, #traurig, #spannend, #drama). Do not use #geschichte: looked up on 24 Dec 2026, that tag is full of history videos (dictators, Middle Ages), while #storytimedeutsch and #kurzgeschichte show German animated stories like ours. Buffer's free plan holds 10 scheduled posts per channel.
+5. TikTok: all three videos through Buffer, dueAt exactly 13:00, 17:00 and 20:00. `upload_asset` with the raw GitHub link (the same asset serves TikTok and YouTube), then `create_post` with schedulingType automatic, mode customScheduled, `metadata.tiktok.isAiGenerated` true (TikTok wants AI voices labelled). Caption: the hook, exactly 5 hashtags (TikTok allows no more), no #shorts: `#storytimedeutsch #kurzgeschichte #animation #fürdich` plus one for the mood (#emotional, #traurig, #spannend, #drama). Do not use #geschichte: looked up on 24 Dec 2026, that tag is full of history videos (dictators, Middle Ages), while #storytimedeutsch and #kurzgeschichte show German animated stories like ours. Buffer's free plan holds 10 scheduled posts per channel. If it is full, wait until the next post has gone out and try again.
    Also look at yesterday's posts (`list_posts` without a status filter: with several statuses it returned nothing although posts were scheduled) and report anything that did not go out.
 6. Tell the owner in German in 3 to 5 lines: story, times, links, anything that went wrong. Never say something is online that was not checked.
 
