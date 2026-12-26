@@ -16,9 +16,9 @@ What made it work, and what every new story needs:
 
 A day is three different standalone stories. Mix the moods: one with action and danger, one that touches the heart, one that is funny, eerie or surprising. A story in two parts is possible (17:00 and 20:00) but at most once a week.
 
-Own ideas that are still free (cross out what was used, add new ones): everybody has a small weather cloud of his own over the head, and the brother with the brightest sun always has wet shoes; every promise ties a red rope between two people until it is kept; everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you.
+Own ideas that are still free (cross out what was used, add new ones): everybody gets one door in life that leads anywhere, once; once a year one person is drawn by lot whom everybody forgets; shadows leave their people if they are treated badly; you only stay awake as long as somebody is thinking of you.
 
-Already used: batteries, shrinking, vanishing houses, honest mirror images, lava floor, sounds that cost money, rewinding one day, birthday wishes that rob the neighbour.
+Already used: batteries, shrinking, vanishing houses, honest mirror images, lava floor, sounds that cost money, rewinding one day, birthday wishes that rob the neighbour, weather over the head, ropes made of promises, getting older by laughing.
 
 Look at HISTORY.md first. The owner speaks German and wants no work with it. Reports to him are in German, short, plain words.
 
@@ -106,7 +106,10 @@ Examples: `stories/jede-luege-eine-farbe` (many people, storm, water, crowd), `s
 - Rules learned: faces are flat on the front, so turn people half to the camera in dialogue. Keep props away from faces. People in bed: hide the legs. Heads fill at most half the width. Look at the faces of everybody who speaks: a beard must not cover the mouth. Nobody may stand between the camera and the speaker. The caption covers y 1290 to 1400.
 - A shouted line can come out as a question. Check that the pitch falls at the end, otherwise use another voice (sid 1 with pitch 1.08 works for a shouting boy).
 - Singing: give a role `notes=["G4","A4","G4"]` (one note per syllable, men about an octave lower) and voice.py sings the word instead of speaking it. See `stories/jedes-geraeusch-kostet`.
-- More things to copy: price tags and chest counters, flames, coin jar (`jedes-geraeusch-kostet`); tape-rewind effect, open car with passengers, school bus, falling bridge (`ein-tag-zurueck`); dog, teddy, birthday cake with candles to blow out, grumpy cloud (`der-wunsch-krieg`).
+- More things to copy: price tags and chest counters, flames, coin jar (`jedes-geraeusch-kostet`); tape-rewind effect, open car with passengers, school bus, falling bridge (`ein-tag-zurueck`); dog, teddy, birthday cake with candles to blow out, grumpy cloud (`der-wunsch-krieg`); rain, snow, sun, rainbow and lightning over a head, umbrella, storm made of round puffs, flying furniture (`wetter-ueber-dem-kopf`); a soft rope that can hang, wrap and follow hills (`cord`, `sag`, `along`), round houses, tall grass, waterfall with rocks, little planet to walk on (`das-rote-seil`); people who grow old (`mk` + `.age(0..1)`: white hair, wrinkles, beard, glasses), belly laugh, calendar leaves, prison, clown (`aelter-durch-lachen`).
+- Laughter: `stories/aelter-durch-lachen/laugh.py` lets ten local voices say "Hahaha" and `long()` in its sound.py layers them into a crowd. Run laugh.py once before audio.py.
+- The narrator's last line can come from another role (here the boy speaks with an old man's voice at the end): a surprise that costs nothing.
+- Check of the finished sound: run the recognizer over every line of the finished mix, not only over the clean voice. A line that is only understood without music is too quiet.
 - Music: `synth.py` holds the instruments and effects (music box, plucks, pads, whoosh, tower bell, drain, thunder, crowd, cat ...), `stories/nach-oben-gefallen/sound.py` shows how to use it. Change melody, chords and mood for each story.
 - `render_long.sh` loads kit.js again for every chunk: do not edit kit.js while something renders. If the machine restarts, start it again, finished chunks are kept.
 - Never rely on something that an earlier scene set (legs, visibility, grey): chunks start in the middle. Reset it at the top of the scene.
