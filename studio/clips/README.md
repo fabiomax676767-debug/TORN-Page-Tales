@@ -21,3 +21,6 @@ The owner records the clip in the Twitch app on his phone and sends the file int
 
 - 27 Dec 2026, Papaplatte "minecraft sound" (12 Dec): he hears a Minecraft sound in a SAT.1 series. 20 s. Not posted yet.
 - 27 Dec 2026, BastiGHG "Trident yippie" (6 Dec): the trident drops. 27 s. He has no face camera, so his hand camera is on top. Not posted yet. Only post it if Twitch offers TikTok under "Teilen" for his clips.
+
+## The text in the middle (owner, 27 Dec 2026)
+Never just describe what happens. Write something silly and exaggerated that a friend would say, with the streamer's name in it: "BastiGHG weckt die ganze Straße wegen einer Gabel 😭" (he gets a trident), "Papaplatte merkt, dass der Tonmann von SAT.1 erst 9 ist 💀" (Minecraft sound in a TV series). At most three lines. It must be plainly a joke: nothing people could take for a true claim about someone.
