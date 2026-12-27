@@ -15,3 +15,9 @@ Two German streamer clips a day on TikTok (@story.zone486) instead of the storie
 WebFetch can read these rankings (views, date, game, link), a new one can be checked every day: twitchmetrics.net/c/403594122-zarbex/clips?period=month, /c/50985620-papaplatte/clips?period=month, /c/38121996-bastighg/clips?period=month (without period = all time). They show titles only, nobody has seen the picture: look at every clip before using it.
 A popular clip is probably on TikTok already. So cut the moment freshly from the full stream (other start, other end, own text). Streams are only kept for some weeks, so take moments from the last weeks.
 BastiGHG: no permission found so far (27 Dec 2026).
+
+## Clips made so far
+The owner records the clip in the Twitch app on his phone and sends the file into the chat. A recording shows the player's buttons for the first 1 to 2 seconds and again when the clip starts over: cut both off (`--keep`, `--freeze`).
+
+- 27 Dec 2026, Papaplatte "minecraft sound" (12 Dec): he hears a Minecraft sound in a SAT.1 series. 20 s. Not posted yet.
+- 27 Dec 2026, BastiGHG "Trident yippie" (6 Dec): the trident drops. 27 s. He has no face camera, so his hand camera is on top. Not posted yet. Only post it if Twitch offers TikTok under "Teilen" for his clips.
