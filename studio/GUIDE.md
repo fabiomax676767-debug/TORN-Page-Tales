@@ -2,6 +2,8 @@
 
 YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. 
 
+**Changed on 27 Dec 2026 by the owner: the stories go to YouTube only. Nothing is uploaded or scheduled on TikTok any more; the stories that were planned there are drafts in Buffer and stay drafts. This goes before everything below that says TikTok.** The day to produce for is the next one without a 13:00 YouTube video in Buffer.
+
 **The programme (owner's order of 24 Dec 2026): every day three videos, at 13:00, 17:00 and 20:00 Berlin time, the same video at the same minute on TikTok and on YouTube.** Not at other times and not spread out. Videos are made for the next day that does not have three videos in Buffer yet (since 25 Dec that is the day after tomorrow), so a run that is late or fails does not leave a gap.
 
 **Since 25 Dec 2026 every new video is in the 3D style (section 6) and of one kind: a colourful toy town with one hard rule.** Numbers from TikTok on 24 Dec: "In dieser Stadt bezahlst du mit Erinnerungen" had 34 likes after 3.5 hours and 60 after 5.5 hours. The paper-cut story "Der Notruf" had 3 likes after 6.5 hours; the owner dislikes it and does not want this style or this kind of horror story any more. His order: "Mach lieber solche."

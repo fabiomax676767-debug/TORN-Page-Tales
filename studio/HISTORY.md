@@ -23,6 +23,8 @@
 | 2026-12-28 | aelter-durch-lachen | You only get older when you laugh, so nobody laughs; the narrator has been twelve for eighty years and his grandma is in his class | The only old woman is 34: her husband was the last clown. The boy sets him free, the clown slips on a banana, the whole town laughs and ages at once; the last line is spoken by the narrator at 92 | Strict town square, prison cell, room with eighty identical photos, crooked pink house, prison gate at night | German, standalone, 3D, funny. 28 Dec 20:00 TikTok (Buffer) and YouTube (Metricool) |
 | not scheduled | das-eis-bricht | First-person sled ride over breaking ice at nightfall: brother Mika drives, sister Juna sits in front, dad is on the radio | A lamp waves at them, but dad's lamp is out; a huge animal keeps pushing them away from the light. Open end: A to the light, B to the animal | Ice, sled with four dogs, whale-like animal with yellow eyes, tall hooded figure with a lamp, northern lights | German, new format with a vote (see GUIDE.md). Made on 25 Dec as a trial; publish only when the owner says so (25 Dec: second version with ElevenLabs voices, 70.8 s, made on the free plan: title must contain elevenlabs.io, no earning with it; the first version with local voices is das-eis-bricht.mp4 on branch vorrat) |
 
+TikTok: since 27 Dec 2026 no story videos any more (owner's decision). The six TikTok posts of 27 and 28 Dec were moved to drafts in Buffer, their YouTube versions stay scheduled. "TikTok" in the lines for 27 and 28 Dec is therefore out of date.
+
 ## Not on YouTube yet
 
 Still open:
