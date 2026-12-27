@@ -9,3 +9,9 @@ Two German streamer clips a day on TikTok (@story.zone486) instead of the storie
   - Papaplatte: written rules (leakshield.io/post/papaplatte-content-guidelines, July 2025). TikTok allowed, not for advertising, not out of context, at the earliest 12 hours after the moment, better nothing he uses on his own clip channels.
 - Always name the streamer in the caption. No clips with music in the foreground. Never re-upload a finished video of another clip account (the example the owner sent carries the mark of another account).
 - The source files come from the owner: whoever makes a clip on Twitch can download it there. The shell here cannot reach Twitch, Kick, YouTube or TikTok.
+
+## Finding good moments
+
+WebFetch can read these rankings (views, date, game, link), a new one can be checked every day: twitchmetrics.net/c/403594122-zarbex/clips?period=month, /c/50985620-papaplatte/clips?period=month, /c/38121996-bastighg/clips?period=month (without period = all time). They show titles only, nobody has seen the picture: look at every clip before using it.
+A popular clip is probably on TikTok already. So cut the moment freshly from the full stream (other start, other end, own text). Streams are only kept for some weeks, so take moments from the last weeks.
+BastiGHG: no permission found so far (27 Dec 2026).
