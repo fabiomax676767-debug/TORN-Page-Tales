@@ -16,7 +16,7 @@ def groups(s):  # [(display word, [spoken words])]
     return out
 N_=lambda w:re.sub(r"[^a-z0-9äöüß]","",w.lower())
 NUM={"911":["nine","one","one"],"9":["nine"],"1":["one"],"312":["three","twelve"],"14":["fourteen"],"1998":["nineteen","ninety","eight"],"98":["ninety","eight"],"19":["nineteen"],"3":["three"],"12":["twelve"],"okay":["ok"]}
-if not EN: NUM={"911":["neun","elf"],"14":["vierzehn"],"312":["drei","uhr","zwölf"],"3":["drei"],"12":["zwölf"],"10":["zehn"],"1998":["neunzehnhundertachtundneunzig"],"110":["eins","eins","null"],"112":["eins","eins","zwei"],"okay":["ok"]}
+if not EN: NUM={"911":["neun","elf"],"14":["vierzehn"],"312":["drei","uhr","zwölf"],"3":["drei"],"12":["zwölf"],"10":["zehn"],"1998":["neunzehnhundertachtundneunzig"],"110":["eins","eins","null"],"112":["eins","eins","zwei"],"2":["zwei"],"4":["vier"],"6":["sechs"],"20":["zwanzig"],"70":["siebzig"],"okay":["ok"]}
 def heard(x,sr):
     y=librosa.resample(np.concatenate([np.zeros(int(.3*sr),np.float32),x,np.zeros(int(.4*sr),np.float32)]),orig_sr=sr,target_sr=16000); r=hear(asr,y,16000); W=[]
     for tk,ts in zip(r.tokens,r.timestamps):
