@@ -2,6 +2,12 @@
 
 YouTube channel "Torn Page Tales" (@tornpagetales-y1o, id UCqaaN26b6RvGf7XA4HSbNLA). **Since 24 Dec 2026 everything is in German**: spoken text, captions, signs in the pictures, titles, descriptions and hashtags. The audience is in Germany, Austria and Switzerland. 
 
+**Changed again, owner's order found in the run of 31 Dec 2026. This goes before the programme and the "In meiner Stadt ..." rules below:** no more "In dieser Stadt" stories. Every new video is a first-person film with an open end (section "Second format"). One story has 3 to 5 episodes, every episode ends with two real choices, A and B, and the comments decide how it goes on. So:
+- An episode can only be made after the vote on the one before. First thing in every run: read the comments under the newest episode of each running series (Zapier GET /commentThreads with videoId), count A and B (also words like "zum Tier"), and make the next episode with the winner. No votes or a tie: take the more exciting choice, and do not say in the film that the viewers chose it.
+- Two series run side by side (now: "Das Eis bricht" and "Der Aufzug"), one episode of each per day. When one ends after 3 to 5 episodes, start a new one in another place. The last episode has a real ending and no vote.
+- Two good films a day are enough. The day to produce for is therefore the next day, not the day after.
+- He also asked for videos "1:1" like his own Roblox uploads, made in Roblox Studio on his PC. The cloud run cannot reach his PC, and we do not copy the look of Roblox.
+
 **Changed on 27 Dec 2026 by the owner: the stories go to YouTube only. Nothing is uploaded or scheduled on TikTok any more; the stories that were planned there are drafts in Buffer and stay drafts. This goes before everything below that says TikTok.** The day to produce for is the next one without a 13:00 YouTube video in Buffer.
 
 **The programme (owner's order of 24 Dec 2026): every day three videos, at 13:00, 17:00 and 20:00 Berlin time, the same video at the same minute on TikTok and on YouTube.** Not at other times and not spread out. Videos are made for the next day that does not have three videos in Buffer yet (since 25 Dec that is the day after tomorrow), so a run that is late or fails does not leave a gap.
@@ -87,6 +93,7 @@ audio.py needs the timeline that render.py writes, so draw a contact sheet first
    - **13:00**: Buffer, scheduled the day before: `upload_asset` with the raw link, `create_post`, YouTube channel, type short, category 24, public, not made for kids, mode customScheduled, dueAt 13:00.
    - **17:00**: Windsor, uploaded on the morning of the same day: `youtube_upload_video`, account 255128, category 24, privacy private, made_for_kids false, publish_at today 17:00. Then set defaultLanguage and defaultAudioLanguage to de with a PUT on /videos (part=snippet, send title, description, tags and categoryId again).
    - **20:00**: Metricool (`createScheduledPost`, blogId 9235180, linked since 25 Dec 2026). `info` is a JSON string: `autoPublish` true, `media` [raw link], `providers` [{"network":"youtube"}], `publicationDate` {"dateTime":"YYYY-MM-DDT20:00:00","timezone":"Europe/Berlin"}, `text` = description, `youtubeData` {title, type "short", privacy "public", tags, category "ENTERTAINMENT", madeForKids false}. The free plan publishes 20 posts per calendar month (the count starts again on the 1st), so use it for the 20:00 video only. When the 20 are used up or the tools are missing, the 20:00 video goes to TikTok only and is noted in HISTORY.md under "Not on YouTube yet".
+   - **Limits seen on 31 Dec 2026:** Buffer refused the 13:00 posts of 29 and 30 Dec ("over this channel's daily posting limit") although only one a day was planned. Metricool refused 30 Dec: free accounts can publish only 4 YouTube videos a month for now, not 20. Windsor is the one that always worked. So: main video with Windsor, second one with Metricool while its 4 last, then try Buffer. Always check the next morning that a post really went out; a scheduled post is not a published one.
    - Whenever a YouTube way is free, first bring up what is listed there.
    First check that a video is not on the channel already. Never upload the same video twice and never work around a limit in any other way.
    Never mark a video as made for kids: the stories are for teenagers and adults, and the owner does not want it.
@@ -131,20 +138,31 @@ Examples: `stories/jede-luege-eine-farbe` (many people, storm, water, crowd), `s
 
 ## Second format: first-person film with a vote at the end (since 25 Dec 2026)
 
-The owner sent an example and asked for videos with an open end where the viewers decide how it goes on, "in so einer Qualität". First film: `stories/das-eis-bricht`. Only make more of these when he asks for them or when a part 2 is due. Never copy the example (a railway, a brake wheel, a grandfather with round glasses): own places, own people, own story.
+The owner sent an example and asked for videos with an open end where the viewers decide how it goes on, "in so einer Qualität". First film: `stories/das-eis-bricht`. Since 31 Dec 2026 this is the only format for new videos. Never copy the example (a railway, a brake wheel, a grandfather with round glasses): own places, own people, own story.
 
 - What makes the format: we see through the eyes of one person, own hands in the picture, one single ride without cuts, dialogue instead of a narrator, a danger every few seconds, a riddle in the middle (here: "Welche Lampe?"), and at the end two real choices, A on the left and B on the right, both visible in the picture. Around 61 to 65 seconds.
 - Tools: `pov/pov.js` (cartoon shading, ink lines from the depth picture, painted speckles, faces, padded arms, captions, pills), `pov/render.py` (stills: `python3 pov/render.py stories/<slug> 3.2 11.3 w=430`), `pov/render_long.sh stories/<slug> 8` (about 30 minutes), voices with `voice.py`, sound with `audio.py`, end with `finish.sh`. Fonts: Baloo 2 ExtraBold (`npm i @fontsource/baloo-2`, copy `baloo-2-latin-800-normal.woff2` to `$STUDIO_BUILD/fonts`).
 - Role N is the person who holds the camera. A role with `fx="radio"` sounds like a walkie-talkie.
 - The camera follows a list of times with turn, tilt and angle, or with a point to look at (`KEY` in world.js). Check the fast moments in steps of 0.2 seconds.
 - Keep faces and both choices free of the voting cards: cards between y 300 and 520, the call to comment at y 1436.
+- `stories/das-eis-bricht-2/world.js` shows how a new episode reuses the world of the one before: scene, sled, dogs, Juna and animal are the same lines, only ride, places and camera are new. New there: open water and a drifting floe (`FL`, `seaP`), a crowd of lamp people (`men`), dad (`dad`), ice cave (`cave`), glow under the ice.
+- `stories/der-aufzug/world.js`: lift cabin with sliding doors (`D(t)`), shaft that rushes past, display with digits and a face (`disp`), sea behind the door, giant bedroom with a giant cat and paw, sky with moon, clouds and town, fraying rope, two big buttons, Emil (`em`) with pizza.
+- A lamp halo close to a wall gets cut off diagonally when the camera tilts: keep halos away from walls. Flat water, foam and floe need clear gaps in height, otherwise the floe flashes white. Turn figures towards the sled, not towards `cam.position` (that is still the last frame).
+- Start renders with `setsid nohup` and one script that does them one after the other. Do not wait with `pgrep -f`: it finds itself.
 - Part 2 continues with the choice that got more comments. Read the comments first, count A and B, and begin with "Ihr habt entschieden".
 
-## ElevenLabs voices (used once, for das-eis-bricht)
+## ElevenLabs voices
+**Owner's order of 31 Dec 2026: every episode gets ElevenLabs voices, like part 1. He finds the local voices awful. Never publish a new episode with local voices again.** This goes before older lines here that keep the local voices.
+- Two accounts are connected. `Elevenlabs_MCP`: empty until 5 Jan 2027, 09:47 (342 credits left, not enough even for the sandbox). `ElevenLabs`: free plan too, 10,000 credits, about 2,600 used on 31 Dec for two films (about 1,300 per film). Free plan: "elevenlabs.io" in the title, no earning with it. Never buy or change a plan.
+- New and simpler way since 31 Dec: the run status returns the time of every word. Save it to a file (`_save_result_to_file`), add `TEMPO` to story.py, then `eleven/plan.py` makes the cut plan, `eleven/place.py <story>` makes stand-ins with the exact times (the film can be drawn at once), and `eleven/place.py <story> <folder with N.mp3 ...>` puts in the real takes. After that `audio.py`, `check_lines.py` and `finish.sh` as always. The film does not have to be drawn again.
+- The takes have to come here for that. The hosts elevenlabsusercontent.com and storage.googleapis.com were blocked on 31 Dec; the owner was asked to allow them or to send the files. Test with curl first.
+- Voices, keep them for the whole series. Das Eis bricht: Juna N6qqKFFNwjlxdW6BXD71, Mika Fftx7E5hQ0N8c7dfdNpd, dad fXs2CFyuBRKvePULIzOE. Der Aufzug: Lina Hd5gIq4mVkoFXV4qmsRZ, Emil pL8iBarQSJexWe9hSHht, the lift NgJT2MH21QwkYX8nxGmP.
+- Takes for das-eis-bricht-2 and der-aufzug: flow 22JgkznyLJFywOWSaFtE in the account `ElevenLabs`. Plans: `eleven/plans/`.
+
+How it was done for part 1:
 The owner asked for them on 25 Dec 2026. The shell here cannot reach the ElevenLabs file hosts, so sound files never come here; the cutting and mixing happens in ElevenLabs' own sandbox (`creative_execute_sandbox`, few credits per run).
 1. `account_get_usage` first. On the free plan 10,000 credits a month are about 7 short films, there is no commercial licence, and the title of anything published must contain "elevenlabs.io" or "11.ai". So the daily videos keep the local voices until the account is on a paid plan.
 2. One take per role with `creative_generate_speech` (model eleven_v4, generations_count 1), all lines of the role in one prompt, `[long pause]` between lines, feelings in square brackets. A 60 to 70 second film costs about 1,400 credits. Never repeat a call to retry.
 3. In the sandbox: find the pauses, then `stories/das-eis-bricht/eleven/cut.py` cuts, fits and places the lines and prints times and loudness curves.
 4. Here: `eleven/placeholders.py` turns that print-out into `v1.json` and stand-in voices, so captions, story events and mouths follow the real voices. Then `pov/render.py`, `pov/render_long.sh`, and `STEM=1 python3 audio.py <story> 1` for music and effects without voices.
 5. Push the stem (flac, volume 0.7) and the silent film to the `vorrat` branch, attach both by raw link with `creative_attach_reference_file`, run `eleven/mix.py` and join with `-c:v copy` in the sandbox. Every line should sit 6 dB or more above the music.
-
