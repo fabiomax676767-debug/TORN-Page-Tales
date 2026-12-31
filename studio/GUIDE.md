@@ -157,7 +157,7 @@ The owner sent an example and asked for videos with an open end where the viewer
 - New and simpler way since 31 Dec: the run status returns the time of every word. Save it to a file (`_save_result_to_file`), add `TEMPO` to story.py, then `eleven/plan.py` makes the cut plan, `eleven/place.py <story>` makes stand-ins with the exact times (the film can be drawn at once), and `eleven/place.py <story> <folder with N.mp3 ...>` puts in the real takes. After that `audio.py`, `check_lines.py` and `finish.sh` as always. The film does not have to be drawn again.
 - The takes have to come here for that. The hosts elevenlabsusercontent.com and storage.googleapis.com were blocked on 31 Dec; the owner was asked to allow them or to send the files. Test with curl first.
 - Voices, keep them for the whole series. Das Eis bricht: Juna N6qqKFFNwjlxdW6BXD71, Mika Fftx7E5hQ0N8c7dfdNpd, dad fXs2CFyuBRKvePULIzOE. Der Aufzug: Lina Hd5gIq4mVkoFXV4qmsRZ, Emil pL8iBarQSJexWe9hSHht, the lift NgJT2MH21QwkYX8nxGmP.
-- Takes for das-eis-bricht-2 and der-aufzug: flow 22JgkznyLJFywOWSaFtE in the account `ElevenLabs`. Plans: `eleven/plans/`.
+- Finished silent films for both: branch `vorrat`, `das-eis-bricht-2-bild.mp4` and `der-aufzug-bild.mp4` (use as video1.mp4, no new render needed). Takes: flow 22JgkznyLJFywOWSaFtE in the account `ElevenLabs`. Plans: `eleven/plans/`.
 
 How it was done for part 1:
 The owner asked for them on 25 Dec 2026. The shell here cannot reach the ElevenLabs file hosts, so sound files never come here; the cutting and mixing happens in ElevenLabs' own sandbox (`creative_execute_sandbox`, few credits per run).
