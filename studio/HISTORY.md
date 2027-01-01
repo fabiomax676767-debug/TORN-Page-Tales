@@ -33,6 +33,14 @@
 
 TikTok: since 27 Dec 2026 no story videos any more (owner's decision). The six TikTok posts of 27 and 28 Dec were moved to drafts in Buffer, their YouTube versions stay scheduled. "TikTok" in the lines for 27 and 28 Dec is therefore out of date.
 
+## Next episodes (read this first)
+
+**Owner, 1 Jan 2027: first see what the viewers want, then make the next episode.** Do not draw or publish an episode before the vote on the one before is in. Part 2 of Das Eis bricht goes online on 1 Jan at 17:00, so part 3 is made on 2 Jan at the earliest: count A and B under it, then make only the winner.
+- Ready for both answers: scripts `stories/das-eis-bricht-3a` (A, to dad: the lamp figure with grandpa's scarf takes off the hood) and `stories/das-eis-bricht-3b` (B, cave: the animal's baby is frozen in the ice; dad comes with a lamp and glowing eyes). Voices are recorded (flow 22JgkznyLJFywOWSaFtE, account `ElevenLabs`; grandpa is AF3c6M1Rxx8bySdvd2FN), cut plans with word times are in `eleven/plans/`. Still missing: world.js, sound.py and the takes as files.
+- If there are no votes yet on 2 Jan, wait another day and do not invent a result.
+- Der Aufzug, episode 1: only the take of Emil is missing as a file.
+- The owner does not want to send files by hand any more. He was asked on 1 Jan to allow elevenlabsusercontent.com and storage.googleapis.com; test with curl at the start of every run.
+
 ## Not on YouTube yet
 
 Still open:
