@@ -45,3 +45,5 @@ pattern(a+.3,end-.7,("E4","B4","G4","B4","E5","B4","G4","B4"),.19,.13); x=TV+1.0
 while x<end-.6: tick(x,.30 if i%2 else .42); x+=.5; i+=1
 heart(TV+.8,end-.7,.35,.75,96); [box(TV+1.9+i*1.45,s,.12,3.2) for i,s in enumerate(("Bb5","G5","E5","F5"))]; riser(end-2.2,end-.35,.34); hit(end-.35,1.0); [creak(TV+x_,.7,.09) for x_ in(1.8,3.6,5.4)]
 fx*=.62; dr=mus/.05*1.05
+# "Ganz nach oben." falls together with the launch: music and effects step back for the line, the voice comes forward, the full punch starts right after it
+lo=env([(0,1),(S("up")-.1,1),(S("up"),.34),(E("up")+.02,.34),(E("up")+.14,1),(end,1)]); fx*=lo; dr*=lo; mu=mu*lo; ht=ht*lo; CH*=env([(0,1),(S("up")-.05,1),(S("up"),1.3),(E("up"),1.3),(E("up")+.1,1),(end,1)])

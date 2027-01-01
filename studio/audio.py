@@ -85,6 +85,8 @@ bed=pul*mu*.13+hat*ht*.035+dr*.05; wide=np.roll(dr,int(.013*SR))*.02
 mix=room(V,.05)*1.35+CH*1.45+bed*duck+fx*(.55+.35*duck)
 if os.environ.get("STEM"):  # everything except the voices, ducked under them: for voices that are mixed in somewhere else (see GUIDE, ElevenLabs)
     b_=bed*duck+fx*(.55+.35*duck); k_=int(.45*SR); f_=np.ones(N); f_[-k_:]=np.linspace(1,0,k_); sf.write(OUT+f"stem{part}.wav",np.stack([(b_+wide*duck)*f_,(b_-wide*duck)*f_],1).astype("float32"),SR,subtype="FLOAT"); print("stem peak",round(float(np.abs(b_).max()),3))
+if os.environ.get("LEAVE"):  # LEAVE=E or LEAVE=JNP: the whole mix except the voices of these roles (still ducked under them), 0.6 loud. They are added in the ElevenLabs sandbox by eleven/remote.py
+    q_=os.environ["LEAVE"]; v_=CH-sum({"phone":phone,"radio":radio,"wall":wall}.get(story.ROLES[z].get("fx"),plain)(load(z)) for z in q_ if z!="N"); m_=room(V,.05)*1.35*("N" not in q_)+v_*1.45+bed*duck+fx*(.55+.35*duck); k_=int(.45*SR); f_=np.ones(N); f_[-k_:]=np.linspace(1,0,k_); z_=np.stack([(m_+wide*duck)*f_,(m_-wide*duck)*f_],1)*.6; sf.write(OUT+f"rest{part}.flac",z_,SR,subtype="PCM_24"); print("rest peak",round(float(np.abs(z_).max()),3))
 f=np.ones(N); k=int(.45*SR); f[-k:]=np.linspace(1,0,k); L=(mix+wide*duck)*f; R=(mix-wide*duck)*f; o=np.stack([L,R],1); o=np.tanh(o*1.1)/1.1; o/=max(1e-6,np.abs(o).max())/.92
 sf.write(OUT+f"audio{part}.wav",o,SR)
 r=lambda x,a,b:20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9)
