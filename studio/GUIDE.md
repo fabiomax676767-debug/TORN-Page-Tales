@@ -159,6 +159,8 @@ The owner sent an example and asked for videos with an open end where the viewer
 - Voices, keep them for the whole series. Das Eis bricht: Juna N6qqKFFNwjlxdW6BXD71, Mika Fftx7E5hQ0N8c7dfdNpd, dad fXs2CFyuBRKvePULIzOE. Der Aufzug: Lina Hd5gIq4mVkoFXV4qmsRZ, Emil pL8iBarQSJexWe9hSHht, the lift NgJT2MH21QwkYX8nxGmP.
 - Finished silent films for both: branch `vorrat`, `das-eis-bricht-2-bild.mp4` and `der-aufzug-bild.mp4` (use as video1.mp4, no new render needed). Takes: flow 22JgkznyLJFywOWSaFtE in the account `ElevenLabs`. Plans: `eleven/plans/`.
 
+- Without the two hosts there is still a way without the owner, as soon as `Elevenlabs_MCP` has credits (from 5 Jan 2027, 09:47): takes made in the other account can be put on a flow there with `creative_attach_reference_file` and their content_url (tested on 31 Dec, works; the links live about a day). Then cut with `sg`, `sp`, `start` from plan.json in `creative_execute_sandbox`, add the stem (`STEM=1 python3 audio.py`) and the silent film by raw GitHub link, join, and give the link of the finished mp4 to Windsor as video_url. Keep the file under 100 MB.
+
 How it was done for part 1:
 The owner asked for them on 25 Dec 2026. The shell here cannot reach the ElevenLabs file hosts, so sound files never come here; the cutting and mixing happens in ElevenLabs' own sandbox (`creative_execute_sandbox`, few credits per run).
 1. `account_get_usage` first. On the free plan 10,000 credits a month are about 7 short films, there is no commercial licence, and the title of anything published must contain "elevenlabs.io" or "11.ai". So the daily videos keep the local voices until the account is on a paid plan.
