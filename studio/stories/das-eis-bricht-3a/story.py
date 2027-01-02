@@ -3,6 +3,9 @@ META=dict(slug="das-eis-bricht-3a", name="Das Eis bricht, Teil 3", lang="de", si
  titles=["Ihr wollt Papa retten! 😳 Teil 3 (Stimmen: elevenlabs.io) #storytime #animation #shorts"],
  descriptions=["Ihr habt A gewählt: zu Papa! Jetzt entscheidet ihr wieder. Schreib A oder B in die Kommentare, danach kommt Teil 4."],
  tags=['story', 'du entscheidest', 'interaktive geschichte', 'animation deutsch', '3d animation', 'spannende geschichte'])
+# Only if nobody voted for two days: title and text that do not claim a vote.
+NOVOTE=dict(title="Opa ist seit 10 Jahren weg! 😳 Teil 3 (Stimmen: elevenlabs.io) #storytime #animation #shorts",
+ description="Da steht Opa. Aber kann das sein? Schreib A oder B in die Kommentare, danach kommt Teil 4.")
 ROLES={"N":dict(engine="super3",sid=5,speed=1.10,pace=16.5,pitch=1.09,takes=2,caption="#ffffff"),
  "J":dict(engine="super3",sid=3,speed=1.06,pace=15,pitch=1.17,takes=2,caption="#ffd84a"),
  "P":dict(engine="super3",sid=8,speed=1.0,pace=14,takes=2,caption="#7fe0ff"),

@@ -1,10 +1,10 @@
-"""python3 eleven/plan.py <story-folder> <status.json> ROLE=voice_id ...   Turns the word times ElevenLabs returns (creative_get_flow_run_status, saved to a file) into a cut plan plan.json: for every line of story.py the piece of the take, tempo, place and word times."""
+"""python3 eleven/plan.py <story-folder> <status.json> ROLE=voice_id ...   Turns the word times ElevenLabs returns (creative_get_flow_run_status, saved to a file) into a cut plan plan.json: for every line of story.py the piece of the take, tempo, place and word times. Two roles with the same voice: N=<id>#1 G=<id>#2, in the order of the status file; the words must match, so a mix-up stops with an error."""
 import sys,json,re,importlib.util,os
 S=os.path.abspath(sys.argv[1]); M=json.load(open(sys.argv[2]))["media"]; V=dict(a.split("=") for a in sys.argv[3:]); O=os.environ.get("STUDIO_BUILD","/home/claude/build")+"/"+os.path.basename(S)+"/"
 s=importlib.util.spec_from_file_location("story",S+"/story.py"); st=importlib.util.module_from_spec(s); s.loader.exec_module(st)
 n=lambda w:re.sub(r"[^a-zäöüß]","",w.lower()); W={}
 for r,v in V.items():
-    w=next(m for m in M if m["voice"]["voice_id"]==v)["words"]; o=[]; tag=False
+    v,_,k=v.partition("#"); w=[m for m in M if m["voice"]["voice_id"]==v][int(k or 1)-1]["words"]; o=[]; tag=False
     for q in w:
         if q["text"].startswith("["): tag=True
         if not tag: o.append(q)

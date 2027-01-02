@@ -165,6 +165,8 @@ The owner sent an example and asked for videos with an open end where the viewer
 - If a line falls together with a loud effect, let music and effects step back for it (last lines of `stories/der-aufzug/sound.py`).
 - If the two hosts are ever open (test with curl), takes can come here: `eleven/place.py <story> <folder with N.mp3 ...>`, then `audio.py`, `check_lines.py` and `finish.sh` as always. The film does not have to be drawn again.
 - Voices, keep them for the whole series. Das Eis bricht: Juna N6qqKFFNwjlxdW6BXD71, Mika Fftx7E5hQ0N8c7dfdNpd, dad fXs2CFyuBRKvePULIzOE. Der Aufzug: Lina Hd5gIq4mVkoFXV4qmsRZ, Emil pL8iBarQSJexWe9hSHht, the lift NgJT2MH21QwkYX8nxGmP.
+- Before recording: `python3 eleven/check_story.py stories/<slug>` (since 2 Jan). It compares the prompts in `TAKES` with the script word by word, because plan.py stops when one word is missing, and estimates the length. Two roles with the same voice: two takes, `plan.py ... N=<id>#1 G=<id>#2`.
+- Every story.py with a vote behind it has `NOVOTE` (title, description) for the case that nobody voted for two days.
 - Takes: flow 22JgkznyLJFywOWSaFtE in the account `ElevenLabs`. Speech nodes there, read from the first words of their prompts: Eis 3a J GAtHpmspxktxVGOJUIhc, N tuFvlxYCtrnhbZB7NUjb, P zjj2IXN2mYkKwFDB0cj3, O (grandpa) 4tMKAXl5t0e4OJchALCR; Eis 3b J BeojU6MoAhMxfaug2Bu6, N iUpW7r0wjb3DZXvoqVDM, P VoT9bKRZnt6x0Ztl35WL. Plans: `eleven/plans/`.
 
 How it was done for part 1:
